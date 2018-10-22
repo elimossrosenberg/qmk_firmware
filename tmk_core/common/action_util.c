@@ -48,8 +48,9 @@ extern inline void del_key(uint8_t key);
 extern inline void clear_keys(void);
 
 #ifndef NO_ACTION_ONESHOT
-static uint8_t oneshot_mods = 0;
-static uint8_t oneshot_locked_mods = 0;
+static int8_t oneshot_mods = 0;
+static int8_t oneshot_locked_mods = 0;
+static bool oneshot_active = true;
 uint8_t get_oneshot_locked_mods(void) { return oneshot_locked_mods; }
 void set_oneshot_locked_mods(uint8_t mods) {
     if (mods != oneshot_locked_mods) {
@@ -96,7 +97,7 @@ inline bool has_oneshot_layer_timed_out() {
 }
 #endif
 
-/** \brief Set oneshot layer 
+/** \brief Set oneshot layer
  *
  * FIXME: needs doc
  */
@@ -109,7 +110,7 @@ void set_oneshot_layer(uint8_t layer, uint8_t state)
 #endif
     oneshot_layer_changed_kb(get_oneshot_layer());
 }
-/** \brief Reset oneshot layer 
+/** \brief Reset oneshot layer
  *
  * FIXME: needs doc
  */
@@ -120,7 +121,7 @@ void reset_oneshot_layer(void) {
 #endif
     oneshot_layer_changed_kb(get_oneshot_layer());
 }
-/** \brief Clear oneshot layer 
+/** \brief Clear oneshot layer
  *
  * FIXME: needs doc
  */
@@ -140,6 +141,34 @@ void clear_oneshot_layer_state(oneshot_fullfillment_t state)
 bool is_oneshot_layer_active(void)
 {
     return get_oneshot_layer_state();
+}
+
+/** \brief toggle oneshot
+ *
+ * FIXME: needs doc
+ */
+void oneshot_toggle(void)
+{
+    oneshot_active = !oneshot_active;
+    dprintf("Oneshot: active: %d\n", oneshot_active);
+}
+
+/** \brief enable oneshot
+ *
+ * FIXME: needs doc
+ */
+void oneshot_enable(void)
+{
+    oneshot_active = true;
+}
+
+/** \brief disable oneshot
+ *
+ * FIXME: needs doc
+ */
+void oneshot_disable(void)
+{
+    oneshot_active = false;
 }
 #endif
 
@@ -254,12 +283,13 @@ void clear_macro_mods(void) { macro_mods = 0; }
  * FIXME: needs doc
  */
 void set_oneshot_mods(uint8_t mods) {
-  if (oneshot_mods != mods) {
+  if (oneshot_active) {
+    if (oneshot_mods != mods) {
 #if (defined(ONESHOT_TIMEOUT) && (ONESHOT_TIMEOUT > 0))
-    oneshot_time = timer_read();
+      oneshot_time = timer_read();
 #endif
-    oneshot_mods = mods;
-    oneshot_mods_changed_kb(mods);
+      oneshot_mods = mods;
+      oneshot_mods_changed_kb(mods);
   }
 }
 /** \brief clear oneshot mods
@@ -286,15 +316,15 @@ uint8_t get_oneshot_mods(void)
 #endif
 
 /** \brief Called when the one shot modifiers have been changed.
- * 
- * \param mods Contains the active modifiers active after the change. 
+ *
+ * \param mods Contains the active modifiers active after the change.
  */
 __attribute__((weak))
 void oneshot_locked_mods_changed_user(uint8_t mods) { }
 
 /** \brief Called when the locked one shot modifiers have been changed.
- * 
- * \param mods Contains the active modifiers active after the change. 
+ *
+ * \param mods Contains the active modifiers active after the change.
  */
 __attribute__((weak))
 void oneshot_locked_mods_changed_kb(uint8_t mods) {
@@ -302,14 +332,14 @@ void oneshot_locked_mods_changed_kb(uint8_t mods) {
 }
 
 /** \brief Called when the one shot modifiers have been changed.
- * 
+ *
  * \param mods Contains the active modifiers active after the change.
  */
 __attribute__((weak))
 void oneshot_mods_changed_user(uint8_t mods) { }
 
 /** \brief Called when the one shot modifiers have been changed.
- * 
+ *
  * \param mods Contains the active modifiers active after the change.
  */
 __attribute__((weak))
@@ -318,14 +348,14 @@ void oneshot_mods_changed_kb(uint8_t mods) {
 }
 
 /** \brief Called when the one shot layers have been changed.
- * 
- * \param layer Contains the layer that is toggled on, or zero when toggled off. 
+ *
+ * \param layer Contains the layer that is toggled on, or zero when toggled off.
  */
 __attribute__((weak))
 void oneshot_layer_changed_user(uint8_t layer) { }
 
 /** \brief Called when the one shot layers have been changed.
- * 
+ *
  * \param layer Contains the layer that is toggled on, or zero when toggled off.
  */
 __attribute__((weak))

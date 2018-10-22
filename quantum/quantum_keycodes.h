@@ -63,6 +63,7 @@ enum quantum_keycodes {
     QK_ONE_SHOT_LAYER_MAX = 0x54FF,
     QK_ONE_SHOT_MOD       = 0x5500,
     QK_ONE_SHOT_MOD_MAX   = 0x55FF,
+    QK_ONE_SHOT_STATUS    = 0x5600,
     QK_TAP_DANCE          = 0x5700,
     QK_TAP_DANCE_MAX      = 0x57FF,
     QK_LAYER_TAP_TOGGLE   = 0x5800,
@@ -736,5 +737,8 @@ enum quantum_keycodes {
   #define SH_ON    (QK_SWAP_HANDS | OP_SH_ON)
   #define SH_OFF   (QK_SWAP_HANDS | OP_SH_OFF)
 #endif
+
+// One Shot toggle
+#define OST_TOG  (QK_ONE_SHOT_STATUS)
 
 #endif // QUANTUM_KEYCODES_H
