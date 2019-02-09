@@ -290,8 +290,10 @@ void set_oneshot_mods(uint8_t mods) {
 #endif
       oneshot_mods = mods;
       oneshot_mods_changed_kb(mods);
+    }
   }
 }
+
 /** \brief clear oneshot mods
  *
  * FIXME: needs doc
