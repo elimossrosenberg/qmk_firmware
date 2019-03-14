@@ -16,10 +16,6 @@
 
 #include "quantum.h"
 
-#if !defined(RGBLIGHT_ENABLE) && !defined(RGB_MATRIX_ENABLE)
-	#include "rgb.h"
-#endif
-
 #ifdef PROTOCOL_LUFA
 #include "outputselect.h"
 #endif
@@ -342,7 +338,6 @@ bool process_record_quantum(keyrecord_t *record) {
     }
     return false;
   #endif
-  #if defined(RGBLIGHT_ENABLE) || defined(RGB_MATRIX_ENABLE)
   case RGB_TOG:
     // Split keyboards need to trigger on key-up for edge-case issue
     #ifndef SPLIT_KEYBOARD
@@ -350,28 +345,53 @@ bool process_record_quantum(keyrecord_t *record) {
     #else
     if (!record->event.pressed) {
     #endif
-      rgblight_toggle();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_toggle();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_toggle();
+      #endif
     }
     return false;
   case RGB_MODE_FORWARD:
     if (record->event.pressed) {
-      uint8_t shifted = get_mods() & (MOD_BIT(KC_LSHIFT)|MOD_BIT(KC_RSHIFT));
+      uint8_t shifted = get_mods() & (MOD_MASK_SHIFT);
       if(shifted) {
-        rgblight_step_reverse();
+        #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+          rgblight_step_reverse();
+        #endif
+        #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+          rgb_matrix_step_reverse();
+        #endif
       }
       else {
-        rgblight_step();
+        #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+          rgblight_step();
+        #endif
+        #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+          rgb_matrix_step();
+        #endif
       }
     }
     return false;
   case RGB_MODE_REVERSE:
     if (record->event.pressed) {
-      uint8_t shifted = get_mods() & (MOD_BIT(KC_LSHIFT)|MOD_BIT(KC_RSHIFT));
+      uint8_t shifted = get_mods() & (MOD_MASK_SHIFT);
       if(shifted) {
-        rgblight_step();
+        #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+          rgblight_step();
+        #endif
+        #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+          rgb_matrix_step();
+        #endif
       }
       else {
-        rgblight_step_reverse();
+        #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+          rgblight_step_reverse();
+        #endif
+        #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+          rgb_matrix_step_reverse();
+        #endif
       }
     }
     return false;
@@ -382,7 +402,12 @@ bool process_record_quantum(keyrecord_t *record) {
     #else
     if (!record->event.pressed) {
     #endif
-      rgblight_increase_hue();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_increase_hue();
+        #endif
+        #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+          rgb_matrix_increase_hue();
+        #endif
     }
     return false;
   case RGB_HUD:
@@ -392,7 +417,12 @@ bool process_record_quantum(keyrecord_t *record) {
     #else
     if (!record->event.pressed) {
     #endif
-      rgblight_decrease_hue();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_decrease_hue();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_decrease_hue();
+      #endif
     }
     return false;
   case RGB_SAI:
@@ -402,7 +432,12 @@ bool process_record_quantum(keyrecord_t *record) {
     #else
     if (!record->event.pressed) {
     #endif
-      rgblight_increase_sat();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_increase_sat();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_increase_sat();
+      #endif
     }
     return false;
   case RGB_SAD:
@@ -412,7 +447,12 @@ bool process_record_quantum(keyrecord_t *record) {
     #else
     if (!record->event.pressed) {
     #endif
-      rgblight_decrease_sat();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_decrease_sat();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_decrease_sat();
+      #endif
     }
     return false;
   case RGB_VAI:
@@ -422,7 +462,12 @@ bool process_record_quantum(keyrecord_t *record) {
     #else
     if (!record->event.pressed) {
     #endif
-      rgblight_increase_val();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_increase_val();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_increase_val();
+      #endif
     }
     return false;
   case RGB_VAD:
@@ -432,19 +477,35 @@ bool process_record_quantum(keyrecord_t *record) {
     #else
     if (!record->event.pressed) {
     #endif
-      rgblight_decrease_val();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_decrease_val();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_decrease_val();
+      #endif
     }
     return false;
   case RGB_SPI:
     if (record->event.pressed) {
-      rgblight_increase_speed();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_increase_speed();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_increase_speed();
+      #endif
     }
     return false;
   case RGB_SPD:
     if (record->event.pressed) {
-      rgblight_decrease_speed();
+      #if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
+        rgblight_decrease_speed();
+      #endif
+      #if defined(RGB_MATRIX_ENABLE) && !defined(RGB_MATRIX_DISABLE_KEYCODES)
+        rgb_matrix_decrease_speed();
+      #endif
     }
     return false;
+#if defined(RGBLIGHT_ENABLE) && !defined(RGBLIGHT_DISABLE_KEYCODES)
   case RGB_MODE_PLAIN:
     if (record->event.pressed) {
       rgblight_mode(RGBLIGHT_MODE_STATIC_LIGHT);
@@ -532,11 +593,11 @@ bool process_record_quantum(keyrecord_t *record) {
   case RGB_MODE_RGBTEST:
   #ifdef RGBLIGHT_EFFECT_RGB_TEST
     if (record->event.pressed) {
-      rgblight_mode(RGBLIGHT_MODE_RGB_TEST);
+        rgblight_mode(RGBLIGHT_MODE_RGB_TEST);
     }
   #endif
     return false;
-  #endif // defined(RGBLIGHT_ENABLE) || defined(RGB_MATRIX_ENABLE)
+  #endif // RGBLIGHT_ENABLE
   #ifdef VELOCIKEY_ENABLE
     case VLK_TOG:
       if (record->event.pressed) {
