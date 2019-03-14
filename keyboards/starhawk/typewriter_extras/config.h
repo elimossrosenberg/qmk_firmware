@@ -15,8 +15,7 @@ You should have received a copy of the GNU General Public License
 along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#ifndef CONFIG_H
-#define CONFIG_H
+#pragma once
 
 #include "config_common.h"
 
@@ -35,10 +34,12 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 /* key matrix pins */
 #define MATRIX_ROW_PINS { D1 }
 #define MATRIX_COL_PINS { D0, D4 }
+
 #define NUMBER_OF_ENCODERS 2
 #define ENCODERS_PAD_A { B4, B5 }
 #define ENCODERS_PAD_B { B6, B2 }
 #define ENCODER_RESULUTION 20
+
 #define UNUSED_PINS
 
 /* look ma no diodes! */
@@ -51,5 +52,3 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 #define IS_COMMAND() ( \
     false \
 )
-
-#endif

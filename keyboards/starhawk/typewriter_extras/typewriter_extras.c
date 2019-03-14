@@ -16,7 +16,7 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 #include "typewriter_extras.h"
 
-__attribute__ ((weak))
+__attribute__((weak))
 void encoder_update_user(uint8_t index, bool clockwise) {}
 
 void encoder_update_kb(uint8_t index, bool clockwise) {
