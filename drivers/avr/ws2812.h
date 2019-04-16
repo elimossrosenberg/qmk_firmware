@@ -42,7 +42,7 @@
  *         - Send out the LED data
  *         - Wait 50�s to reset the LEDs
  */
-#ifdef RGB_MATRIX_ENABLE
+#if defined(RGB_MATRIX_ENABLE) && !defined(RGBLIGHT_ENABLE)
 void ws2812_setled      (int index, uint8_t r, uint8_t g, uint8_t b);
 void ws2812_setled_all  (uint8_t r, uint8_t g, uint8_t b);
 #endif

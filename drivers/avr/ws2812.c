@@ -27,7 +27,7 @@
 #include <util/delay.h>
 #include "debug.h"
 
-#if !defined(LED_ARRAY) && defined(RGB_MATRIX_ENABLE)
+#if !defined(LED_ARRAY) && defined(RGB_MATRIX_ENABLE) && !defined(RGBLIGHT_ENABLE)
 // LED color buffer
 LED_TYPE led[DRIVER_LED_TOTAL];
   #define LED_ARRAY led
@@ -147,7 +147,7 @@ unsigned char I2C_Write(unsigned char c)
 
 #endif
 
-#ifdef RGB_MATRIX_ENABLE
+#if defined(RGB_MATRIX_ENABLE) && !defined(RGBLIGHT_ENABLE)
 // Set an led in the buffer to a color
 void inline ws2812_setled(int i, uint8_t r, uint8_t g, uint8_t b)
 {
