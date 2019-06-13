@@ -2,12 +2,13 @@
 #include <stdbool.h>
 #include "eeprom.h"
 #include "eeconfig.h"
-#include "action_layer.h"
 
 #ifdef STM32_EEPROM_ENABLE
 #include "hal.h"
 #include "eeprom_stm32.h"
 #endif
+
+void keyboard_init(void);
 
 /** \brief eeconfig enable
  *
@@ -38,7 +39,6 @@ void eeconfig_init_quantum(void) {
   eeprom_update_word(EECONFIG_MAGIC,          EECONFIG_MAGIC_NUMBER);
   eeprom_update_byte(EECONFIG_DEBUG,          0);
   eeprom_update_byte(EECONFIG_DEFAULT_LAYER,  0);
-  default_layer_set(0);
   eeprom_update_byte(EECONFIG_KEYMAP,         0);
   eeprom_update_byte(EECONFIG_MOUSEKEY_ACCEL, 0);
   eeprom_update_byte(EECONFIG_BACKLIGHT,      0);
@@ -50,8 +50,10 @@ void eeconfig_init_quantum(void) {
 #ifdef EECONFIG_RGB_MATRIX
   eeprom_update_dword(EECONFIG_RGB_MATRIX,    0);
 #endif
-
   eeconfig_init_kb();
+
+  // re-initialize everything
+  keyboard_init();
 }
 
 /** \brief eeconfig initialization
