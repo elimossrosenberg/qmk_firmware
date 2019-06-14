@@ -145,6 +145,11 @@ extern layer_state_t default_layer_state;
     #include "oled_driver.h"
 #endif
 
+#ifdef DYNAMIC_MACRO_ENABLE
+#include "process_dynamic_macro.h"
+#endif
+
+
 // Function substitutions to ease GPIO manipulation
 #if defined(__AVR__)
     typedef uint8_t pin_t;
