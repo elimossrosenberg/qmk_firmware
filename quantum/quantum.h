@@ -149,6 +149,9 @@ extern layer_state_t default_layer_state;
 #include "process_dynamic_macro.h"
 #endif
 
+#ifdef DIP_SWITCH_ENABLE
+    #include "dip_switch.h"
+#endif
 
 // Function substitutions to ease GPIO manipulation
 #if defined(__AVR__)
