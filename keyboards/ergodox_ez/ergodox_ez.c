@@ -360,8 +360,11 @@ void raw_hid_receive( uint8_t *data, uint8_t length ) {
             break;
         case hid_eeprom_reset:
             eeconfig_init();
-            keyboard_init(); // re-init hardware features to take correct settings
-            break;
+            // send raw hid response before re-initializing the keyboard
+            raw_hid_send(data, length);
+            // re-initialize the hardware features to read values from eeprom
+            keyboard_init();
+            return; break;
 
         case hid_rgb_set_hsv:
             #if defined(RGB_MATRIX_ENABLE)
