@@ -305,3 +305,105 @@ led_config_t g_led_config = { {
 } };
 
 #endif
+
+
+#ifdef RAW_ENABLE
+
+#ifdef RGBLIGHT_ENABLE
+extern rgblight_config_t rgblight_config;
+#endif
+
+__attribute__((weak))
+void raw_hid_receive_kb(uint8_t *command_data, uint8_t length) { ; }
+
+__attribute__((weak))
+void raw_hid_receive_user(uint8_t *command_data, uint8_t length) { ; }
+
+void raw_hid_receive( uint8_t *data, uint8_t length ) {
+
+    uint8_t *command_id = &(data[0]);
+    uint8_t *command_data = &(data[1]);
+
+    dprintf("HID command %u\n", *command_id);
+
+    switch(*command_id) {
+
+        case hid_id_protocol_version:
+            command_data[0] = HID_PROTOCOL_VER >> 8;
+            command_data[1] = HID_PROTOCOL_VER & 0xFF;
+            break;
+
+        case hid_get_keyboard_info:
+            switch(command_data[0]) {
+                case hid_info_get_genuine_ez:
+                    command_data[1] = 1;
+                    break;
+                case hid_info_get_mcu_type:
+                    #if defined(__AVR__)
+                        command_data[1] = 0;
+                    #elif defined(PROTOCOL_CHIBIOS)
+                        command_data[1] = 1;
+                    #elif defined(PROTOCOL_CHIBIOS)
+                        command_data[1] = 2;
+                    #else
+                        command_data[1] = 0xFF;
+                    #endif
+                    break;
+                default:
+                    command_data[0] = hid_unhandled;
+            }
+            break;
+        case hid_jump_bootloader:
+            // Send response to host before rebooting
+            raw_hid_send(data, length);
+            reset_keyboard();
+            break;
+        case hid_eeprom_reset:
+            eeconfig_init();
+            keyboard_init(); // re-init hardware features to take correct settings
+            break;
+
+        case hid_rgb_set_hsv:
+            #if defined(RGB_MATRIX_ENABLE)
+                rgb_matrix_sethsv_noeeprom(command_data[0], command_data[1], command_data[2]);
+            #elif defined(RGBLIGHT_ENABLE)
+                rgblight_sethsv_noeeprom(command_data[0], command_data[1], command_data[2]);
+            #endif
+            break;
+        case hid_rgb_set_mode:
+            #if defined(RGB_MATRIX_ENABLE)
+                rgb_matrix_mode_noeeprom(command_data[0]);
+            #elif defined(RGBLIGHT_ENABLE)
+                rgblight_mode_noeeprom(command_data[0]);
+            #endif
+            break;
+        case hid_rgb_set_enable:
+            #if defined(RGB_MATRIX_ENABLE)
+                if (command_data[0]) {
+                    rgb_matrix_enable_noeeprom();
+                } else {
+                    rgb_matrix_disable_noeeprom();
+                }
+            #elif defined(RGBLIGHT_ENABLE)
+                if (command_data[0]) {
+                    rgblight_enable_noeeprom();
+                } else {
+                    rgblight_disable_noeeprom();
+                }
+            #endif
+            break;
+        case hid_keyboard_command:
+            raw_hid_receive_kb(command_data, length-1);
+            break;
+        case hid_user_command:
+            raw_hid_receive_user(command_data, length-1);
+            break;
+        default:
+            *command_id = hid_unhandled;
+			break;
+    }
+
+    raw_hid_send(data, length);
+}
+
+#endif // RAW_ENABLE

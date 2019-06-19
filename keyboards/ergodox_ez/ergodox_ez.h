@@ -1,5 +1,4 @@
-#ifndef ERGODOX_EZ_H
-#define ERGODOX_EZ_H
+#pragma once
 
 #include "quantum.h"
 #include <stdint.h>
@@ -253,4 +252,32 @@ inline void ergodox_led_all_set(uint8_t n)
     { R06, R16, R26, R36, R46, KC_NO }    \
     }
 
+
+#if RAW_ENABLE
+
+#define HID_PROTOCOL_VER 1
+
+ //HID protocol version 1
+enum message_id {
+    hid_id_protocol_version = 0x01,
+    hid_get_keyboard_info,
+    hid_jump_bootloader,
+    hid_eeprom_reset,
+
+    hid_rgb_set_hsv,
+    hid_rgb_set_mode,
+    hid_rgb_set_enable,
+
+
+    hid_keyboard_command,
+    hid_user_command,
+    hid_unhandled = 0xFF
+};
+
+enum info_id {
+    hid_info_get_genuine_ez,
+    hid_info_get_mcu_type,
+
+    hid_info_invalid = 0xFF
+};
 #endif

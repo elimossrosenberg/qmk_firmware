@@ -21,8 +21,6 @@
 #include "keyboards/zeal60/zeal60_api.h" // Temporary hack
 #include "keyboards/zeal60/zeal60_keycodes.h" // Temporary hack
 
-#include "raw_hid.h"
-#include "dynamic_keymap.h"
 #include "timer.h"
 #include "tmk_core/common/eeprom.h"
 
