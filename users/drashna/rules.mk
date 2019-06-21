@@ -53,3 +53,7 @@ endif
 ifeq ($(strip $(MAKE_BOOTLOADER)), yes)
     OPT_DEFS += -DMAKE_BOOTLOADER
 endif
+
+ifeq ($(strip $(MAKE_WALLY)), yes)
+    OPT_DEFS += -DMAKE_WALLY
+endif

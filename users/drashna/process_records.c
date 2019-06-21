@@ -39,7 +39,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 #endif
 
                 {
-#if defined(KEYBOARD_ergodox_ez) || defined(KEYBOARD_planck_ez)
+#if (defined(KEYBOARD_ergodox_ez) || defined(KEYBOARD_planck_ez)) && defined(MAKE_WALLY)
                     send_string_with_delay_P(PSTR(":wally"), TAP_CODE_DELAY);
 #elif defined(__arm__)
                     send_string_with_delay_P(PSTR(":dfu-util"), TAP_CODE_DELAY);
