@@ -313,9 +313,7 @@ QUANTUM_SRC:= \
 
 # Include the standard or split matrix code if needed
 ifneq ($(strip $(CUSTOM_MATRIX)), yes)
-    ifeq ($(strip $(SPLIT_KEYBOARD)), yes)
-        QUANTUM_SRC += $(QUANTUM_DIR)/split_common/matrix.c
-    else
+    ifneq ($(strip $(SPLIT_KEYBOARD)), yes)
         QUANTUM_SRC += $(QUANTUM_DIR)/matrix.c
     endif
 endif
@@ -335,14 +333,28 @@ ifeq ($(strip $(SPLIT_KEYBOARD)), yes)
     QUANTUM_SRC += $(QUANTUM_DIR)/split_common/split_util.c
 
     # Determine which (if any) transport files are required
-    ifneq ($(strip $(SPLIT_TRANSPORT)), custom)
-        QUANTUM_SRC += $(QUANTUM_DIR)/split_common/transport.c
+    SPLIT_TRANSPORT ?= dual
+    VALID_SPLIT_TRANSPORT_TYPES := dual expander custom
+    ifeq ($(filter $(SPLIT_TRANSPORT),$(VALID_SPLIT_TRANSPORT_TYPES)),)
+        $(error VALID_SPLIT_TRANSPORT_TYPES="$(VALID_SPLIT_TRANSPORT_TYPES)" is not a valid split transport type)
+    endif
+    ifeq ($(strip $(SPLIT_TRANSPORT)), dual)
+        QUANTUM_SRC += $(QUANTUM_DIR)/split_common/matrix_dual.c
+        QUANTUM_SRC += $(QUANTUM_DIR)/split_common/transport_dual.c
         # Functions added via QUANTUM_LIB_SRC are only included in the final binary if they're called.
         # Unused functions are pruned away, which is why we can add multiple drivers here without bloat.
         QUANTUM_LIB_SRC += $(QUANTUM_DIR)/split_common/serial.c \
                            i2c_master.c \
                            i2c_slave.c
     endif
+    ifeq ($(strip $(SPLIT_TRANSPORT)), expander)
+        QUANTUM_SRC += $(QUANTUM_DIR)/split_common/matrix_expander.c
+        QUANTUM_SRC += $(QUANTUM_DIR)/split_common/transport_expander.c
+        # Functions added via QUANTUM_LIB_SRC are only included in the final binary if they're called.
+        # Unused functions are pruned away, which is why we can add multiple drivers here without bloat.
+        QUANTUM_LIB_SRC += i2c_master.c
+    endif
+
     COMMON_VPATH += $(QUANTUM_PATH)/split_common
 endif
 

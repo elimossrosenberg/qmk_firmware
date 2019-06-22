@@ -14,9 +14,6 @@
 #
 #----------------------------------------------------------------------------
 
-# # project specific files
-SRC = twimaster.c \
-	  matrix.c
 
 # MCU name
 MCU = atmega32u4
@@ -84,3 +81,6 @@ SWAP_HANDS_ENABLE       = yes # Allow swapping hands of keyboard
 SLEEP_LED_ENABLE        = no
 API_SYSEX_ENABLE        = no
 RGBLIGHT_ENABLE         = no
+
+SPLIT_KEYBOARD = yes
+SPLIT_TRANSPORT = expander
