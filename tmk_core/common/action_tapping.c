@@ -24,8 +24,13 @@ uint16_t get_tapping_term(uint16_t keycode) {
   return TAPPING_TERM;
 }
 
+__attribute__ ((weak))
+uint16_t get_tapping_term_adv(uint16_t keycode, keyrecord_t *record) {
+    return get_tapping_term(keycode);
+}
+
 #ifdef TAPPING_TERM_PER_KEY
-#define WITHIN_TAPPING_TERM(e)  (TIMER_DIFF_16(e.time, tapping_key.event.time) < get_tapping_term(get_event_keycode(tapping_key.event)))
+#define WITHIN_TAPPING_TERM(e)  (TIMER_DIFF_16(e.time, tapping_key.event.time) < get_tapping_term_adv(get_record_keycode(&tapping_key), &tapping_key))
 #else
 #define WITHIN_TAPPING_TERM(e)  (TIMER_DIFF_16(e.time, tapping_key.event.time) < TAPPING_TERM)
 #endif
