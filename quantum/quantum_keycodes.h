@@ -659,7 +659,7 @@ enum quantum_keycodes {
 #define OSL(layer) (QK_ONE_SHOT_LAYER | ((layer) & 0xFF))
 
 // L-ayer M-od: Momentary switch layer with modifiers active - 16 layer max,
-#define LM(layer, mod) (QK_LAYER_MOD | (((layer) & 0x1F) << 8) | ((mod) & 0x0F))
+#define LM(layer, mod) (QK_LAYER_MOD | (((layer) & 0xF)) | ((mod) & 0x0F))
 
 // One-shot mod
 #define OSM(mod) (QK_ONE_SHOT_MOD | ((mod) & 0xFF))

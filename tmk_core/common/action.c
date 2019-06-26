@@ -434,6 +434,7 @@ void process_action(keyrecord_t *record, action_t action)
     #ifndef NO_ACTION_TAPPING
         case ACT_LAYER_MODS:
             if (event.pressed) {
+                xprintf("LM: Layer: %u, mod %u\n", action.layer_tap.val, action.layer_tap.code);
                 layer_on(action.layer_tap.val);
                 register_mods((action.layer_tap.code & 0xF));
             } else {
