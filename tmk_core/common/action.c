@@ -312,6 +312,18 @@ void process_action(keyrecord_t *record, action_t action)
                         }
                         break;
                     default:
+                        if ((action.key.code & 0b11) == MODS_LAYER) {
+                            uint8_t layer = (action.key.code>>2);
+                            xprintf("LM: layer: %u, mod: %u\n", layer, mods);
+                            if (event.pressed) {
+                                layer_on(layer);
+                                register_mods(mods & 0x1F);
+                            } else {
+                                layer_off(layer);
+                                unregister_mods(mods & 0x1F);
+                            }
+                        }
+
                         if (event.pressed) {
                             if (tap_count > 0) {
 #ifndef IGNORE_MOD_TAP_INTERRUPT
