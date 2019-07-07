@@ -366,6 +366,37 @@ void raw_hid_receive( uint8_t *data, uint8_t length ) {
             keyboard_init();
             return; break;
 
+		case hid_keymap_get_keycode:
+		{
+			uint16_t keycode = dynamic_keymap_get_keycode( command_data[0], command_data[1], command_data[2] );
+			command_data[3] = keycode >> 8;
+			command_data[4] = keycode & 0xFF;
+			break;
+		}
+		case hid_keymap_set_keycode:
+			dynamic_keymap_set_keycode( command_data[0], command_data[1], command_data[2], ( command_data[3] << 8 ) | command_data[4] );
+			break;
+		case hid_keymap_set_to_default:
+			dynamic_keymap_reset();
+			break;
+		case hid_keymap_get_layer_num:
+			command_data[0] = dynamic_keymap_get_layer_count();
+			break;
+		case hid_keymap_get_buffer:
+		{
+			uint16_t offset = ( command_data[0] << 8 ) | command_data[1];
+			uint16_t size = command_data[2];
+			dynamic_keymap_macro_get_buffer( offset, size, &command_data[3] );
+			break;
+		}
+		case hid_keymap_set_buffer:
+		{
+			uint16_t offset = ( command_data[0] << 8 ) | command_data[1];
+			uint16_t size = command_data[2]; 
+			dynamic_keymap_macro_set_buffer( offset, size, &command_data[3] );
+			break;
+		}
+
         case hid_rgb_set_hsv:
             #if defined(RGB_MATRIX_ENABLE)
                 rgb_matrix_sethsv_noeeprom(command_data[0], command_data[1], command_data[2]);

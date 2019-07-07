@@ -264,6 +264,14 @@ enum message_id {
     hid_jump_bootloader,
     hid_eeprom_reset,
 
+    hid_keymap_get_keycode,
+    hid_keymap_set_keycode,
+    hid_keymap_set_to_default,
+    hid_keymap_get_layer_num,
+    hid_keymap_get_buffer,
+    hid_keymap_set_buffer,
+
+
     hid_rgb_set_hsv,
     hid_rgb_set_mode,
     hid_rgb_set_enable,
@@ -280,4 +288,5 @@ enum info_id {
 
     hid_info_invalid = 0xFF
 };
+
 #endif
