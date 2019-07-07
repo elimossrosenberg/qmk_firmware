@@ -365,7 +365,7 @@ void raw_hid_receive( uint8_t *data, uint8_t length ) {
             // re-initialize the hardware features to read values from eeprom
             keyboard_init();
             return; break;
-
+#ifdef DYNAMIC_KEYMAP_ENABLE
 		case hid_keymap_get_keycode:
 		{
 			uint16_t keycode = dynamic_keymap_get_keycode( command_data[0], command_data[1], command_data[2] );
@@ -392,11 +392,11 @@ void raw_hid_receive( uint8_t *data, uint8_t length ) {
 		case hid_keymap_set_buffer:
 		{
 			uint16_t offset = ( command_data[0] << 8 ) | command_data[1];
-			uint16_t size = command_data[2]; 
+			uint16_t size = command_data[2];
 			dynamic_keymap_macro_set_buffer( offset, size, &command_data[3] );
 			break;
 		}
-
+#endif
         case hid_rgb_set_hsv:
             #if defined(RGB_MATRIX_ENABLE)
                 rgb_matrix_sethsv_noeeprom(command_data[0], command_data[1], command_data[2]);
