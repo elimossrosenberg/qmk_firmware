@@ -8,31 +8,13 @@
 #include "eeprom_stm32.h"
 #endif
 
-void keyboard_init(void);
-
-/** \brief eeconfig enable
- *
- * FIXME: needs doc
- */
-__attribute__ ((weak))
-void eeconfig_init_user(void) {
-  // Reset user EEPROM value to blank, rather than to a set value
-  eeconfig_update_user(0);
-}
 
 __attribute__ ((weak))
-void eeconfig_init_kb(void) {
-  // Reset Keyboard EEPROM value to blank, rather than to a set value
-  eeconfig_update_kb(0);
-
-  eeconfig_init_user();
-}
-
-
+void eeconfig_init_quantum(void) {}
 /*
  * FIXME: needs doc
  */
-void eeconfig_init_quantum(void) {
+void eeconfig_init(void) {
 #ifdef STM32_EEPROM_ENABLE
     EEPROM_Erase();
 #endif
@@ -50,20 +32,10 @@ void eeconfig_init_quantum(void) {
 #ifdef EECONFIG_RGB_MATRIX
   eeprom_update_dword(EECONFIG_RGB_MATRIX,    0);
 #endif
-  eeconfig_init_kb();
-
-  // re-initialize everything
-  keyboard_init();
-}
-
-/** \brief eeconfig initialization
- *
- * FIXME: needs doc
- */
-void eeconfig_init(void) {
-
   eeconfig_init_quantum();
+  // re-initialize everything
 }
+
 
 /** \brief eeconfig enable
  *
