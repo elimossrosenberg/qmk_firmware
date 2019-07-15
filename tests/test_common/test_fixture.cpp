@@ -22,7 +22,7 @@ using testing::Between;
 
 void TestFixture::SetUpTestCase() {
     TestDriver driver;
-    EXPECT_CALL(driver, send_keyboard_mock(_));
+    EXPECT_CALL(driver, send_keyboard_mock(_)).Times(Between(1, 2));
     keyboard_init();
 }
 
