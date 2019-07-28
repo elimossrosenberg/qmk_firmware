@@ -18,6 +18,12 @@ ifneq (,$(findstring planck/light,$(KEYBOARD))) # Make sure it IS the Planck Lig
   RGBLIGHT_ENABLE             = yes
   RGBLIGHT_STARTUP_ANIMATION  = yes
 endif
+ifneq (,$(findstring planck/rev6,$(KEYBOARD))) # Make sure it IS the Planck Rev6
+  ENCODER_ENABLE              = yes
+  RGB_MATRIX_ENABLE           = no
+  RGBLIGHT_ENABLE             = yes
+  RGBLIGHT_STARTUP_ANIMATION  = yes
+endif
 ifneq (,$(findstring planck/ez,$(KEYBOARD))) # Make sure it IS the Planck Light
     RGBLIGHT_ENABLE = no
     # SERIAL_LINK_ENABLE = yes
