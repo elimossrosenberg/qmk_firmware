@@ -63,8 +63,11 @@ void clicky_freq_reset(void) {
 }
 
 void clicky_toggle(void) {
-  audio_config.clicky_enable ^= 1;
-  eeconfig_update_audio(audio_config.raw);
+  if (audio_config.clicky_enable) {
+      clicky_off();
+  } else {
+      clicky_on();
+  }
 }
 
 void clicky_on(void) {
@@ -77,9 +80,6 @@ void clicky_off(void) {
   eeconfig_update_audio(audio_config.raw);
 }
 
-bool is_clicky_on(void) {
-  return (audio_config.clicky_enable != 0);
-}
 
 bool process_clicky(uint16_t keycode, keyrecord_t *record) {
   if (keycode == CLICKY_TOGGLE && record->event.pressed) { clicky_toggle(); }
@@ -93,7 +93,7 @@ bool process_clicky(uint16_t keycode, keyrecord_t *record) {
   if (keycode == CLICKY_DOWN && record->event.pressed) { clicky_freq_down(); }
 
 
-  if (audio_config.enable && audio_config.clicky_enable) {
+  if (is_audio_clicky_on()) {
     if (record->event.pressed) { // Leave this separate so it's easier to add upstroke sound
       if (keycode != AU_OFF && keycode != AU_TOG) { // DO NOT PLAY if audio will be disabled, and causes issuse on ARM
         clicky_play();

@@ -755,8 +755,32 @@ bool is_playing_notes(void) {
 }
 
 bool is_audio_on(void) {
-    return (audio_config.enable != 0);
+    return audio_config.enable;
 }
+bool is_audio_events_on(void) {
+    return (audio_config.enable && audio_config.events_enable);
+}
+
+bool is_audio_startup_on(void) {
+    return (audio_config.enable && audio_config.startup_enable);
+}
+
+bool is_audio_shutdown_on(void) {
+    return (audio_config.enable && audio_config.shutdown_enable);
+}
+
+bool is_audio_bootmagic_on(void) {
+    return (audio_config.enable && audio_config.bootmagic_enable);
+}
+
+bool is_audio_layer_on(void) {
+    return (audio_config.enable && audio_config.layer_enable);
+}
+
+bool is_audio_clicky_on(void) {
+    return (audio_config.enable && audio_config.clicky_enable);
+}
+
 
 void audio_toggle(void) {
     if (audio_config.enable) {

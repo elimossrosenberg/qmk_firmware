@@ -51,6 +51,12 @@ typedef union {
 } audio_config_t;
 
 bool is_audio_on(void);
+bool is_audio_events_on(void);
+bool is_audio_startup_on(void);
+bool is_audio_shutdown_on(void);
+bool is_audio_bootmagic_on(void);
+bool is_audio_layer_on(void);
+bool is_audio_clicky_on(void);
 void audio_toggle(void);
 void audio_on(void);
 void audio_off(void);
