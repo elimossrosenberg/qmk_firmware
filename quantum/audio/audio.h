@@ -39,9 +39,14 @@
 typedef union {
     uint8_t raw;
     struct {
-        bool    enable :1;
-        bool    clicky_enable :1;
-        uint8_t level  :6;
+        bool enable             :1;
+        bool clicky_enable      :1;
+        bool events_enable      :1;
+        bool startup_enable     :1;
+        bool shutdown_enable    :1;
+        bool layer_enable       :1;
+        bool bootmagic_enable   :1;
+        bool placeholder        :1;
     };
 } audio_config_t;
 
