@@ -228,7 +228,7 @@ void audio_init()
         audio_initialized = true;
     }
 
-    if (audio_config.enable) {
+    if (audio_config.enable && audio_config.startup_enable) {
         PLAY_SONG(startup_song);
     }
 
@@ -759,21 +759,26 @@ bool is_audio_on(void) {
 }
 
 void audio_toggle(void) {
-    audio_config.enable ^= 1;
-    eeconfig_update_audio(audio_config.raw);
-    if (audio_config.enable)
-        audio_on_user();
+    if (audio_config.enable) {
+        audio_off();
+    } else {
+        audio_on();
+    }
 }
 
 void audio_on(void) {
     audio_config.enable = 1;
     eeconfig_update_audio(audio_config.raw);
     audio_on_user();
-    PLAY_SONG(audio_on_song);
+    if (audio_config.events_enable) {
+        PLAY_SONG(audio_on_song);
+    }
 }
 
 void audio_off(void) {
-    PLAY_SONG(audio_off_song);
+    if (audio_config.events_enable) {
+        PLAY_SONG(audio_off_song);
+    }
     wait_ms(100);
     stop_all_notes();
     audio_config.enable = 0;
