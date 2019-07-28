@@ -113,7 +113,7 @@ extern LED_TYPE led[DRIVER_LED_TOTAL];
 
   static void init( void )
   {
-
+    ws2812_init();
   }
 
   const rgb_matrix_driver_t rgb_matrix_driver = {
