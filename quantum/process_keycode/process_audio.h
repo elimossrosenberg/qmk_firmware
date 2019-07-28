@@ -1,5 +1,6 @@
 #ifndef PROCESS_AUDIO_H
 #define PROCESS_AUDIO_H
+#include "audio.h"
 
 float compute_freq_for_midi_note(uint8_t note);
 
