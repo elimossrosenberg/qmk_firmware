@@ -49,7 +49,8 @@ enum custom_keycodes
     F8_Z,
     EMS_RIGHT,
     EMS_LEFT,
-    TOGGLE_LAYER_COLOR_XX
+    TOGGLE_LAYER_COLOR_XX,
+    KVM_PREFIX
 };
 
 enum {
@@ -248,6 +249,14 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         //     pointing_device_set_report(currentReport);
         //     pointing_device_send();
         //     break;
+        case KVM_PREFIX:
+            if (record->event.pressed) {
+                // Give the KVM time to see both presses and the release between them.
+                tap_code_delay(KC_SCRL, 30);
+                wait_ms(50);
+                tap_code_delay(KC_SCRL, 30);
+            }
+            return false;
         case EPRM:
             if (record->event.pressed) {
                 eeconfig_init();

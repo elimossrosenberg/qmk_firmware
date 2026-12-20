@@ -39,7 +39,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     // Editing and window switching (hold S)
     [2] = LAYOUT(
-        TO(0),    _______,    _______,  _______,          _______,          _______,        _______,    KC_MUTE,       KC_VOLD,       KC_VOLU,                  LSFT(KC_LEFT),            LSFT(KC_RIGHT),
+        TO(0),    _______,    _______,  _______,          LSFT(KC_LEFT),    LSFT(KC_RIGHT), _______,    KC_MUTE,       KC_VOLD,       KC_VOLU,                  KVM_PREFIX,               _______,
         _______,  KC_PSCR,    _______,  _______,          KC_SCRL,          LAY_ST,         CALT_BREAK, LGUI(KC_PGDN), LGUI(KC_PGUP), LAY_SO,                   LALT(KC_F4),              LCTL(KC_F4),
         _______,  LCTL(KC_X), _______,  LCTL(LSFT(KC_C)), LCTL(LSFT(KC_V)), _______,        SUPER_AGR,  SUPER_ATAB,    KC_BSLS,       SRTB,                     OSM(MOD_LCTL),            _______,
         _______,  _______,    _______,  KC_INS,           KC_DEL,           _______,        TD(TD_CS),  TD(TD_CA),     TD(TD_CG),     OSM(MOD_RCTL | MOD_RALT), OSM(MOD_LALT | MOD_LGUI), _______,
