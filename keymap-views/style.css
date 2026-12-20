@@ -113,6 +113,8 @@ h1 {font-size:clamp(1.25rem,3vw,1.6rem);margin:0;font-weight:600;letter-spacing:
 /* Hardware */
 .board:not(.split) {grid-template-columns:1fr}
 .board.gmmk {max-width:425px;margin:auto}
+.board.pad {max-width:340px;margin:auto}
+.board.ymd09,.board.bface {max-width:280px}
 .board:not(.split) .surface {
   background:var(--shell);border-radius:calc(var(--u) * .28);
   box-shadow:inset 0 0 0 1px var(--rim),0 3px var(--rim)
@@ -142,7 +144,7 @@ a {color:inherit;text-decoration:none}
 .back {display:inline-block;color:var(--sub);margin-bottom:14px}
 .back:hover {color:var(--ink);text-decoration:underline}
 .viewer {overflow-x:auto;padding:4px 1px 10px}
-.viewer .preonic {min-width:575px}
+.viewer .preonic,.viewer .planck {min-width:575px}
 .viewer .id75 {min-width:690px}
 .inspect code {font-size:.8rem;overflow-wrap:anywhere;color:var(--sub)}
 .note {color:var(--sub);margin:10px 0 0}
@@ -166,6 +168,9 @@ a {color:inherit;text-decoration:none}
 .preview {height:150px;display:grid;align-items:center;pointer-events:none}
 .preview .board {width:100%;max-width:272px;margin:auto}
 .preview .gmmk {max-width:152px}
+.preview .pad {max-width:98px}
+.preview .novelpad {max-width:116px}
+.preview .ymd09,.preview .bface {max-width:135px}
 .preview .cap {inset:0 0 1px;box-shadow:0 1px var(--keyline)}
 .preview .plate path {stroke-width:.65}
 .preview .key[data-kind="layer"] {--mix:40%}

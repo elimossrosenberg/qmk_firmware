@@ -16,10 +16,11 @@
   const names = ['Typing', 'Symbols & numpad', 'Editing & windows', 'Navigation', 'tmux', 'Desktop',
                  'Vim & terminal', 'Function keys', 'Mouse & trackball', 'Tabs & selection', 'Extras']
   const shortNames = ['', 'Sym', 'Edit', 'Nav', 'tmux', 'Desk', 'Vim', 'Fn', 'Mouse', 'Tabs', 'Extra']
-  if (id === 'ergodox') {
+  const statusLeds = slug => slug==='ergodox' || slug==='moonlander'
+  if (statusLeds(id)) {
     names[8] = 'Mouse & windows'
-    names[10] = 'Plain letters'
-  } else if (id === 'preonic' || id === 'id75') {
+    names[10] = id==='moonlander' ? 'Extras & bootloader' : 'Plain letters'
+  } else if (id === 'preonic' || id === 'id75' || id === 'planck') {
     names[8] = 'Windows & shortcuts'
     shortNames[8] = 'Win'
     names[10] = 'Media & lighting'
@@ -30,6 +31,13 @@
   } else if (id === 'gmmk') {
     names[0] = 'Numpad'
     names[1] = 'Lighting & bootloader'
+  } else if (board?.columns<=4) {
+    names[0] = 'Numpad'
+    names[1] = 'Lighting'
+    names[2] = {np21:'Ctrl + Shift', np24:'Alternate keypad', novelpad:'Lighting · Enter'}[id]
+    names[3] = 'Alternate keypad'
+    shortNames[1] = 'Light'
+    shortNames[2] = 'Light'
   }
 
   const bs = String.fromCharCode(92)
@@ -64,6 +72,13 @@
   const mods = {LCTL:'Ctrl',RCTL:'Ctrl',LALT:'Alt',RALT:'Alt',LSFT:'Shift',RSFT:'Shift',LGUI:'GUI',C:'Ctrl'}
   const symbol = {LCTL:'C',RCTL:'C',LALT:'A',RALT:'A',LSFT:'S',RSFT:'S',LGUI:'G'}
   const macros = {
+    'TG(_BL)':['Light','Toggle','Toggle the lighting layer'],
+    'TG(_F0)':['C+S','Toggle','Toggle the Ctrl + Shift layer'],
+    'TG(_F1)':['Alt','Toggle','Toggle the alternate keypad'],
+    BL_BRTG:['Pulse','Lamp','Toggle breathing backlight'],
+    BL_STEP:['Step','Lamp','Cycle backlight level'],
+    BL_TOGG:['On/off','Lamp','Toggle backlight'],
+    WK_RED:['Red','','Hold for red, release for white'],
     'TD(TD_VIM)':[':w','2× :wq','Tap to write in Vim  ·  Double-tap to write and quit'],
     TOGGLE_LAYER_COLOR_XX:['Color','Off','Layer lighting is disabled in this build'],
     EMS_LEFT:['Left','Off','Custom mouse handler is commented out in eli.h'],
@@ -81,7 +96,7 @@
     QK_LEAD:['Lead','','Start a Leader sequence'],QK_BOOT:['Boot','','Enter the USB bootloader','warn'],
     EPRM:['Reset','EEPROM',id==='charybdis'?'Reset EEPROM, including saved trackball sensitivity':'Reset EEPROM settings','warn'],
     CALT_BREAK:['Break','C+A','Ctrl + Alt + Break'],CALT_VML:['←','C+G','Ctrl + GUI + Left'],CALT_VMR:['→','C+G','Ctrl + GUI + Right'],
-    KVM_PREFIX:['KVM','2× Scr','Two Scroll Lock taps  ·  Release S, then tap the PC number'],
+    KVM_PREFIX:['KVM','2× Scr','Two Scroll Lock taps  ·  Release S, then '+(id==='planck'?'hold A and tap the PC number on the numpad':'tap the PC number')],
     LAY_ST:['st','','Type “st”'],LAY_SO:['so','','Type “so”'],
     SUPER_AGR:['Win','Alt+'+basic.GRV,'Alt + grave accent, with Alt held for 480 ms after the last press'],
     SUPER_ATAB:['Next','Win','Alt + Tab, with Alt held for 480 ms after the last press'],
@@ -97,6 +112,9 @@
     MS_BTN1:['Click','','Left click  ·  Hold to drag'],MS_BTN2:['Right','Click','Right click'],MS_BTN3:['Mid','Click','Middle click'],
     OS_CA:['C+A','','One-shot Ctrl + Alt','one'],OS_CS:['C+S','','One-shot Ctrl + Shift','one'],
     OS_AS:['A+S','','One-shot Alt + Shift','one'],OS_SG:['S+G','','One-shot Shift + GUI','one']
+  }
+  for (const [key,effect] of Object.entries({SW:'Swirl',K:'Knight',P:'Solid',R:'Rainbow',SN:'Snake',X:'Xmas'})) {
+    macros['RGB_M_'+key] = [effect,'Glow','Underglow effect · '+effect]
   }
   const lighting = {
     HUED:['Hue−','Decrease hue'],HUEU:['Hue+','Increase hue'],SATD:['Sat−','Decrease saturation'],
@@ -122,7 +140,8 @@
     if (k==='MT(MOD_LCTL|MOD_LGUI,KC_6)') k='CTL_GUI_6'
     if (k==='MT(MOD_RCTL,KC_O)') k='RCTL_T(KC_O)'
     if (id==='id75' && k.startsWith('MS_')) return {face:'—',sub:'Off',desc:'Mouse keys are disabled in this build'}
-    const hold = {LOWER:[1,'Lower'],RAISE:[2,'Raise'],'MO(_FN)':[10,'Fn'],'MO(1)':[1,'Fn']}[k]
+    if (k==='TT(_CA)') return {face:'Alt',sub:'3× lock',layer:2,desc:'Hold for alternate keypad or tap three times to toggle'}
+    const hold = {LOWER:[1,'Lower'],RAISE:[2,'Raise'],'MO(_FN)':[10,'Fn'],'MO(1)':[1,'Fn'],'MO(_BL)':[1,'Light']}[k]
     if (hold) {
       const [layer,face]=hold
       return {face,sub:'Hold',layer,desc:'Hold for '+names[layer]+' (L'+layer+')'}
@@ -133,7 +152,7 @@
       return {face,sub,desc,one:note==='one',warn:note==='warn'}
     }
     if (k.startsWith('KC_')) {
-      const code=aliases[k.slice(3)] || k.slice(3)
+      const code=aliases[k.slice(3)] || k.slice(3).replace(/^KP_(\d)$/,'P$1')
       if (/^P[0-9]$/.test(code)) return {face:code[1],desc:'Keypad '+code[1]}
       const face=basic[code] || code
       return {face, desc:long[code] || face}
@@ -184,6 +203,7 @@
   ]
   // Plates are drawn in hundredths of a key unit. Mirror the two symmetric models.
   const plates = {
+    moonlander:'M4 48 Q4 15 34 14 L345 4 Q390 1 424 4 L711 14 Q735 16 735 43 V322 Q735 345 707 360 L661 380 Q640 390 640 426 V433 Q640 451 679 454 L804 489 Q836 498 836 535 V700 Q836 736 798 736 H526 Q490 736 474 705 L455 609 Q441 574 404 574 H37 Q4 574 4 537 Z',
     ergodox:'M4 42 Q4 14 30 14 L356 4 Q390 1 424 4 L760 14 Q788 16 788 43 L788 464 Q788 481 810 493 Q836 507 836 531 L836 805 Q836 836 805 836 L525 836 Q500 836 490 807 L413 593 Q406 570 382 570 L59 570 Q33 570 29 546 L4 425 Z',
     dactyl:'M4 48 Q4 4 48 4 H590 Q636 4 636 48 V456 Q636 502 687 545 L807 596 Q836 610 836 640 V799 Q836 836 799 836 H646 Q619 836 596 805 L397 582 Q375 536 335 536 H228 Q196 536 174 502 L149 464 Q135 436 98 436 H44 Q4 436 4 396 Z'
   }
@@ -191,7 +211,7 @@
     const chary = slug === 'charybdis'
     const right = side === 'right'
     const art = document.createElementNS(svgNS, 'svg')
-    art.setAttribute('viewBox', chary ? '0 0 646 679' : '0 0 840 840')
+    art.setAttribute('viewBox', chary ? '0 0 646 679' : slug==='moonlander' ? '0 0 840 740' : '0 0 840 840')
     art.setAttribute('aria-hidden', 'true')
     art.setAttribute('class', 'plate')
     for (const role of ['body','top']) {
@@ -207,7 +227,7 @@
       socket.append(elem('div','ball'))
       node.append(socket)
     }
-    if (right && slug === 'ergodox') {
+    if (right && statusLeds(slug)) {
       const leds = elem('div','leds')
       leds.setAttribute('role','img')
       leds.append(elem('i'),elem('i'),elem('i'))
@@ -222,8 +242,8 @@
       const stagger = [.45,.29,.14,0,.13,.26][right ? 11-col : col]
       return [right ? 'right' : 'left', .266+col%6, .185+Math.floor(i/12)*.966+stagger]
     }
-    if (slug === 'preonic' || slug === 'id75') {
-      const cols = slug === 'preonic' ? 12 : 15
+    const cols = maps[slug].columns
+    if (cols) {
       return ['main', i%cols+.24, Math.floor(i/cols)+.25]
     }
     const [x,y,w,h] = maps[slug].positions[i]
@@ -241,9 +261,11 @@
   function drawBoard(slug, parent, preview=false) {
     const split = slug==='charybdis' || slug in plates
     const frame = elem('div','board '+slug+(split?' split':''))
-    const [cols,rows] = {
-      charybdis:[6.46,6.79], gmmk:[5.65,5.4], preonic:[12.4,5.4], id75:[15.4,5.4]
+    const grid = maps[slug].columns
+    const [cols,rows] = grid ? [grid+.4,maps[slug].layers[0].length/grid+.4] : {
+      charybdis:[6.46,6.79], gmmk:[5.65,5.4], moonlander:[8.4,7.4]
     }[slug] || [8.4,8.4]
+    if (grid<=4) frame.classList.add('pad')
     frame.style.setProperty('--cols',cols)
     frame.style.setProperty('--rows',rows)
     const surfaces = {}
@@ -295,7 +317,7 @@
       preview.setAttribute('aria-hidden','true')
       drawBoard(slug,preview,true)
       const count = data.layers[0].length
-      const summary = (slug==='gmmk' ? (count-1)+' keys + dial' : count+' keys')+' · '+data.layers.length+' layers · '+data.keymap
+      const summary = (slug==='gmmk' ? (count-1)+' keys + dial' : count+(slug==='np21'?' positions':' keys'))+' · '+data.layers.length+' layers · '+data.keymap
       card.append(preview,elem('h2','',data.name),elem('small','',summary))
       gallery.append(card)
     }
@@ -304,7 +326,7 @@
 
   const {layers,comboTerm,leaderTimeout} = board
   const combos = layers.length, leader = combos+1
-  // QMK compares full combo keycodes. Only the Charybdis aliases the C combo to its layer tap.
+  // QMK compares full combo keycodes, including the layer-tap part of C.
   const basePairs = pairs.filter(([first]) => first!=='C' || layers[0].some(k => k==='KC_C' || k==='ELI_C_KEY'))
   if (Object.keys(maps).length>1) {
     const link = elem('a','back text-small','← All keyboards')
@@ -335,6 +357,8 @@
       if (special[i]) return special[i]
     }
     if (id==='gmmk' && i===11) return 'Dial press'
+    if (id==='planck' && i===43) return 'Thumb Enter'
+    if (id==='moonlander' && i===70) return 'Thumb Enter'
     return cap.face
   })
   const holdKeys = layers.map((_,i) => base.filter(key=>key.layer===i).map(key=>key.face).join(' or '))
@@ -342,7 +366,7 @@
   menu.label = 'Keymap'
   layers.forEach((_,i) => menu.append(new Option(i+' · '+names[i],i)))
   select.append(menu)
-  if (board.keymap === 'eli') {
+  if (comboTerm) {
     const group = elem('optgroup')
     group.label = 'Shortcuts'
     group.append(new Option('Combos · '+basePairs.length+' pairs',combos), new Option('Leader · '+leads.length+' sequences',leader))
@@ -350,7 +374,7 @@
   }
   const examples = [
     '', 'U I O → 7 8 9  ·  J K L → 4 5 6  ·  M , . → 1 2 3',
-    '0 → KVM  ·  '+(id==='ergodox' || id==='charybdis'?'R':'W')+' → Scroll Lock',
+    '0 → KVM  ·  '+(statusLeds(id) || id==='charybdis'?'R':'W')+' → Scroll Lock',
     'H J K L for arrows  ·  Y U I O for End, Page Down, Page Up, Home',
     'J K L ; → panes  ·  N M , . / → windows 0–4',
     'H J K L → GUI + arrows  ·  Y through P → Alt + 1–5',
@@ -365,9 +389,23 @@
     examples[8]='S for precision  ·  D to scroll  ·  F / G for left / right click'
     examples[9]+='  ·  Space → left click'
     examples[10]='1 / 2 → Insert / Delete  ·  3 / 4 → Vim write / write and quit'
-  } else if (id==='ergodox') {
+  } else if (statusLeds(id)) {
     examples[2]+='  ·  Bottom right row → vol+ / vol− / mute'
     examples[8]='N M , . move the pointer  ·  Top left resets EEPROM'
+    if (id==='moonlander') {
+      examples[2]+='  ·  4 / 5 → select left / right'
+      examples[10]='Top right → bootloader  ·  Backspace / Leader → Home / End'
+    }
+  } else if (id==='planck') {
+    examples[2]='Thumb Enter (right of Space) → KVM  ·  W → Scroll Lock'
+    examples[10]='I → Scroll Lock  ·  Shift / Z / X → vol− / mute / vol+'
+  } else if (id==='np24') {
+    examples[1]='Control backlight and underglow  ·  Decimal enters the bootloader'
+    examples[2]='Tap three times to lock or unlock the alternate keypad'
+  } else if (id==='novelpad') {
+    examples[1]=examples[2]='Adjust lighting  ·  Top right enters the bootloader'
+  } else if (id==='ymd09' || id==='bface') {
+    examples[1]='7 / 9 → effects  ·  8 / 2 → brightness'
   } else if (id==='dactyl') {
     examples[1]='A S D F → Home, Page Up, Page Down, End  ·  Keypad on the right'
     examples[2]='A S D F for arrows  ·  J K L for previous, play / pause and next'
@@ -375,7 +413,7 @@
     examples[1]='4 / 6 change effect  ·  2 / 8 change brightness  ·  Decimal enters the bootloader'
   }
   function defaultKey(layer) {
-    if (!layer) return Math.max(0,base.findIndex(k=>k.layer===(board.keymap==='eli'?2:1)))
+    if (!layer) return Math.max(0,base.findIndex(k=>k.layer===(comboTerm?2:1)))
     const held = base.findIndex(k=>k.layer===layer)
     return held>=0 ? held : Math.max(0,layers[layer]?.findIndex(k=>!transparent(k)) ?? 0)
   }
@@ -408,7 +446,7 @@
 
   function notes() {
     const notes=[]
-    if (id==='ergodox') {
+    if (statusLeds(id)) {
       const mask=[0,1,2,4,3,5,6,7][view] || 0
       const leds=root.querySelector('.leds')
       const on=[]
@@ -424,11 +462,15 @@
     if (id==='gmmk') {
       notes.push('Turn the dial for volume, press it for Calculator. The slider sends MIDI CC 62. Default and VIA builds share this layout. Saved VIA remaps can differ.')
     }
+    if (id==='bface') notes.push('Experimental ATmega32A build with BootloadHID. Verify the wiring before using it. The standard YMD09 uses an ATmega32U4.')
+    if (id==='np21') notes.push('All 24 switch positions are shown. Tap the top-right key to advance through the layers. Use the key to its left to step back.')
+    if (id==='planck' && view===2) notes.push('Release S after the two Scroll Lock taps. Hold A and use M, comma, period or J for PCs 1–4.')
     if (view===combos && basePairs.length!==pairs.length) {
       notes.push('Use J + P for +. The C + M combo expects plain C, but this map uses a layer tap for C.')
     }
     if (view===0) notes.push('Select a key for details. Use the menu to switch layers.')
-    if (view===1 && board.keymap==='eli') notes.push('You can also toggle this layer with the top-left key.')
+    if (view===1 && layers[0][0]==='TG(1)') notes.push('You can also toggle this layer with the top-left key.')
+    if (view===1 && id==='moonlander') notes.push('Hold the inner Sym key beside H or tap it twice to toggle.')
     if (view===1 && id==='ergodox') notes.push('Hold the inner Sym key beside N or tap it twice to toggle.')
     q('note').textContent=notes.join('  ·  ')
   }
@@ -446,15 +488,16 @@
       box.append(mark)
     }
     if(view===0) {
-      item('Layer on hold','cool')
-      if(board.keymap==='eli') {
+      if (id==='np21') item('Top right toggles layers')
+      else item('Layer on hold','cool')
+      if(comboTerm) {
         item('Modifier on hold','warm')
         item('One-shot','dot')
         item('2× Double tap')
       }
     } else if(view<combos) {
       if(holdKeys[view]) item('Hold '+holdKeys[view],'warm')
-      else item('No hold key on base')
+      else item(id==='np21'?'Top right × '+view:'No hold key on base')
       item('Layer action','cool')
       item('From base','ink')
       if(layers[view].includes('EPRM')) item('EEPROM reset','red')

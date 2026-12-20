@@ -1,0 +1,14 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+#pragma once
+
+#undef TAPPING_TERM
+#define TAPPING_TERM 255
+#undef TAPPING_TOGGLE
+#define TAPPING_TOGGLE 2
+#define ONESHOT_TAP_TOGGLE 3
+#define ONESHOT_TIMEOUT 1500
+#define PERMISSIVE_HOLD
+#define TAPPING_TERM_PER_KEY
+#define COMBO_COUNT 9
+#define COMBO_TERM 140
+#define LEADER_TIMEOUT 300

@@ -4,7 +4,7 @@ The four typing rows follow the ErgoDox EZ `eli` keymap. Tap a letter to type it
 
 ## Interactive layout
 
-Open the [Charybdis view](../../../../../../../keymap-views/charybdis.html) in a browser. Pick a layer and select a key for its full action. Choose **Combos** or **Leader** to highlight a shortcut. The [keyboard gallery](../../../../../../../keymap-views/README.md) includes all six layouts and instructions for exporting a single HTML file.
+Open the [Charybdis view](../../../../../../../keymap-views/charybdis.html) in a browser. Pick a layer and select a key for its full action. Choose **Combos** or **Leader** to highlight a shortcut. The [keyboard gallery](../../../../../../../keymap-views/README.md) includes the other layouts and instructions for exporting a single HTML file.
 
 After editing [keymap.c](keymap.c), run these commands from the repository root with Python 3 and the QMK CLI installed.
 
@@ -56,7 +56,7 @@ Hold Precision or Scroll while rolling the ball. On the R layer, 1 and 2 cycle n
 
 ## Shortcuts and recovery
 
-- **TESmart KVM** — Hold S until layer 2 activates, tap the top-row 0 once, release S, then tap the PC number. The macro sends two Scroll Lock taps and leaves the command up to you. This works with the Scroll Lock trigger on the Charybdis, ErgoDox, Preonic and ID75 `eli` maps. For ordinary Scroll Lock, hold S and use R on the Charybdis and ErgoDox or W on the Preonic and ID75.
+- **TESmart KVM** — Hold S until layer 2 activates, tap the top-row 0 once, release S, then tap the PC number. The macro sends two Scroll Lock taps. Use S+R for ordinary Scroll Lock. See the [shortcuts for all six keyboards](../../../../../../../keymap-views/README.md#tesmart-shortcuts).
 - The nine combos use a 110 ms window. M+L gives `=`, V+N gives pipe, J+I gives `_`, J+K gives Escape, N+L arms Ctrl+Shift, M+K gives `-`, C+M or J+P gives `+`, and M+V gives backslash.
 - After Leader, tap T to reopen a tab, C for Alt+F4, J for Vim terminal escape, W to write, or E for Escape.
 - **Hold Esc and press the top-right key** to enter the bootloader. **Hold R and press the top-left key** to reset EEPROM, including saved DPI. The reset matches the ErgoDox binding.

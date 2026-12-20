@@ -24,16 +24,27 @@ class Board:
     layers: int
     keymap: str = 'eli'
     geometry: str = ''
+    shortcuts: bool = False
 
 
 BOARDS = {
-    'ergodox': Board('ErgoDox EZ', 'ergodox_ez', 'LAYOUT_ergodox', (7, 7, 6, 7, 5, 6) * 2, 11, geometry='info.json'),
-    'charybdis': Board('Charybdis 4×6', 'bastardkb/charybdis/4x6/elitec', 'LAYOUT', (12, 12, 12, 12, 5, 3), 11),
-    'preonic': Board('Preonic', 'preonic', 'LAYOUT_preonic_grid', (12,) * 5, 11),
-    'id75': Board('ID75', 'idobao/id75', 'LAYOUT_ortho_5x15', (15,) * 5, 11),
+    'ergodox': Board('ErgoDox EZ', 'ergodox_ez', 'LAYOUT_ergodox', (7, 7, 6, 7, 5, 6) * 2, 11,
+                     geometry='info.json', shortcuts=True),
+    'moonlander': Board('Moonlander', 'zsa/moonlander', 'LAYOUT', (14, 14, 14, 12, 12, 6), 11,
+                        geometry='keyboard.json', shortcuts=True),
+    'charybdis': Board('Charybdis 4×6', 'bastardkb/charybdis/4x6/elitec', 'LAYOUT',
+                       (12, 12, 12, 12, 5, 3), 11, shortcuts=True),
+    'planck': Board('Planck Rev6 Drop', 'planck', 'LAYOUT_ortho_4x12', (12,) * 4, 11, shortcuts=True),
+    'preonic': Board('Preonic', 'preonic', 'LAYOUT_preonic_grid', (12,) * 5, 11, shortcuts=True),
+    'id75': Board('ID75', 'idobao/id75', 'LAYOUT_ortho_5x15', (15,) * 5, 11, shortcuts=True),
     'dactyl': Board('Dactyl ManuForm 5×6', 'handwired/dactyl_manuform/5x6', 'LAYOUT_5x6',
                     (12, 12, 12, 12, 4, 4, 4, 4), 3, 'default', 'keyboard.json'),
     'gmmk': Board('GMMK Numpad', 'gmmk/numpad', 'LAYOUT', (4, 4, 4, 4, 2), 2, 'default', 'keyboard.json'),
+    'novelpad': Board('NovelPad', 'novelkeys/novelpad', 'LAYOUT_ortho_5x4', (4,) * 5, 3),
+    'np21': Board('YMDK NP21', 'ymdk/np21', 'LAYOUT_ortho_6x4', (4,) * 6, 4),
+    'np24': Board('YMDK NP24 U4RGB6', 'ymdk/np24/u4rgb6', 'LAYOUT_ortho_6x4', (4,) * 6, 3),
+    'ymd09': Board('YMDK YMD09', 'ymdk/ymd09', 'LAYOUT', (3,) * 3, 2, 'default'),
+    'bface': Board('YMD09 B.Face · experimental', 'ymdk/ymd09bface', 'LAYOUT', (3,) * 3, 2, 'default'),
 }
 
 
@@ -48,7 +59,9 @@ def read_board(board):
         raise ValueError(f'{board.name}: layout changed. Check the row widths and layer menu.')
 
     meta = {'name': board.name, 'keymap': board.keymap}
-    if board.keymap == 'eli':
+    if len(set(board.rows)) == 1:
+        meta['columns'] = board.rows[0]
+    if board.shortcuts:
         config = (keymap / 'config.h').read_text(encoding='utf-8')
         timings = dict(re.findall(r'^#define\s+(COMBO_TERM|LEADER_TIMEOUT)\s+(\d+)\s*$', config, re.M))
         meta.update(comboTerm=int(timings['COMBO_TERM']), leaderTimeout=int(timings['LEADER_TIMEOUT']))

@@ -142,10 +142,24 @@ combo_t key_combos[COMBO_COUNT] = {
     [CB_MS] = COMBO(ms_combo, KC_BSLS)
 };
 
+static void vim_write(bool quit) {
+    tap_code16(KC_COLON);
+    tap_code(KC_W);
+    if (quit) {
+        tap_code(KC_Q);
+    }
+    tap_code(KC_ENTER);
+}
+
+// The stock double-tap action registers keycodes directly and bypasses process_record_user.
+static void vim_write_finished(tap_dance_state_t *state, void *user_data) {
+    vim_write(state->count == 2);
+}
+
 tap_dance_action_t tap_dance_actions[] = {
   [TD_HE]  = ACTION_TAP_DANCE_DOUBLE(KC_HOME, KC_END),
   [TD_APP]  = ACTION_TAP_DANCE_DOUBLE(KC_APPLICATION, EMS_LEFT),
-  [TD_VIM] = ACTION_TAP_DANCE_DOUBLE(VIMSAVE, VIMSAVEQ),
+  [TD_VIM] = ACTION_TAP_DANCE_FN(vim_write_finished),
   [TD_BG]  = ACTION_TAP_DANCE_DOUBLE(KC_BSLS, KC_GRAVE),
   [TD_NN]  = ACTION_TAP_DANCE_DOUBLE(KC_SLASH, KC_UNDERSCORE),
   [TD_PG]  = ACTION_TAP_DANCE_DOUBLE(KC_PGDN, KC_PGUP),
@@ -168,7 +182,7 @@ bool rsft_hold = false;
 
 #ifdef RGBLIGHT_ENABLE
 // Restore the saved lighting after a temporary layer or modifier color.
-static void restore_underglow(void) {
+static inline void restore_underglow(void) {
     rgblight_config_t saved;
     eeconfig_read_rgblight(&saved);
     rgblight_update_qword(saved.raw);
@@ -378,20 +392,11 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
             }
             break;
         case VIMSAVE:
-            if (record->event.pressed) {
-                tap_code16(KC_COLON);
-                tap_code(KC_W);
-                tap_code(KC_ENTER);
-            }
-            break;
         case VIMSAVEQ:
             if (record->event.pressed) {
-                tap_code16(KC_COLON);
-                tap_code(KC_W);
-                tap_code(KC_Q);
-                tap_code(KC_ENTER);
+                vim_write(keycode == VIMSAVEQ);
             }
-            break;
+            return false;
         case TMUX_J:
             if (record->event.pressed) {
                 SEND_STRING(SS_LCTL("s"));

@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: GPL-2.0-or-later
+#pragma once
+
+// Use the shared ErgoDox hold and tap behavior.
+#undef TAPPING_TERM
+#define TAPPING_TERM 220
+#define PERMISSIVE_HOLD
+#define PERMISSIVE_HOLD_PER_KEY
+#define RETRO_TAPPING
+#define RETRO_TAPPING_PER_KEY
+#define HOLD_ON_OTHER_KEY_PRESS
+#define HOLD_ON_OTHER_KEY_PRESS_PER_KEY
+#define COMBO_COUNT 9
+#define COMBO_TERM 110
+#undef TAPPING_TOGGLE
+#define TAPPING_TOGGLE 2
+#define ONESHOT_TAP_TOGGLE 3
+#define ONESHOT_TIMEOUT 1500
+#define LEADER_TIMEOUT 270
+#define DUMMY_MOD_NEUTRALIZER_KEYCODE KC_F18
+#define MODS_TO_NEUTRALIZE { MOD_BIT(KC_LEFT_ALT), MOD_BIT(KC_LEFT_GUI) }
+
+#undef MOUSEKEY_DELAY
+#undef MOUSEKEY_INTERVAL
+#undef MOUSEKEY_TIME_TO_MAX
+#define MOUSEKEY_DELAY 100
+#define MOUSEKEY_INTERVAL 16
+#define MOUSEKEY_TIME_TO_MAX 10
+
+// Drive the three right status LEDs independently from the RGB matrix.
+#define MOONLANDER_USER_LEDS
