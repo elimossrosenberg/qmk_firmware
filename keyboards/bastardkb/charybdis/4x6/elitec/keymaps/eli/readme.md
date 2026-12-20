@@ -19,18 +19,18 @@ xdg-open keymap-views/charybdis.html
 The diagram follows QMK’s layout, viewed from above. A slash separates tap and hold actions.
 
 ```text
-           Left hand                            Right hand
- [Click]  [Backspace / Shift]  [Leader]     [Enter / Ctrl]  [Space / Shift]
-          [Alt]                [GUI]        [Esc / Extras]  (trackball)
+                Left hand                            Right hand
+ [Left click]  [Backspace / Shift]  [Leader]     [Enter / Ctrl]  [Space / Shift]
+               [Right click]        [GUI]        [Esc / Extras]  (trackball)
 ```
 
-GUI and Alt are one-shot modifiers. Tap Leader twice for Escape. The top-left key toggles layer 1. The top-right key selects layer 1 for one keypress, sends Menu on a double tap, or arms Ctrl+Alt when held.
+GUI is a one-shot modifier. Hold Z for Left Alt or slash for Right Alt. Tap Leader twice for Escape. The top-left key toggles layer 1. The top-right key selects layer 1 for one keypress, sends Menu on a double tap, or arms Ctrl+Alt when held.
 
 ## Layers
 
 | Hold | Layer | Useful keys |
 | --- | --- | --- |
-| A or ; | 1 · Symbols and numbers | F1–F11 across the top, F12 on backslash, numpad on the right. Tab gives backslash and the Click thumb gives pipe. |
+| A or ; | 1 · Symbols and numbers | F1–F11 across the top, F12 on backslash, numpad on the right. Tab gives backslash and the Left click thumb gives pipe. |
 | S | 2 · Editing and switching | 4 and 5 select left and right. 7, 8 and 9 mute, lower and raise volume. 0 sends two Scroll Lock taps. Backspace and Leader copy and paste. H, J and L switch windows. |
 | D | 3 · Navigation | H J K L are arrows. Y U I O are End, Page Down, Page Up and Home. |
 | F | 4 · tmux | J K L and semicolon select panes. N M comma period slash select windows 0–4. |
@@ -45,7 +45,7 @@ On Extras, Y U I O give Home, Page Down, Page Up and End. P starts Leader direct
 
 ## Trackball
 
-The ball moves the pointer on the base layer. Tap the upper-left key of the left thumb cluster to left-click or hold it to drag. Hold either R or the Esc thumb to use these left-hand thumb controls.
+The ball moves the pointer on the base layer. On the left thumb cluster, tap the upper-left key to left-click or hold it to drag. Press the key below Backspace to right-click. Hold either R or the Esc thumb to use these left-hand thumb controls.
 
 ```text
  [Middle click]  [Left click]  [Right click]

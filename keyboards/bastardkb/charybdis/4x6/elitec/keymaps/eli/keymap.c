@@ -24,7 +24,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         OSM(MOD_LCTL), LT(1, KC_A),  LT(2, KC_S), LT(3, KC_D),   LT(4, KC_F),     LT(6, KC_G),     KC_H,           KC_J,           KC_K,     KC_L,         LT(1, KC_SCLN),  RSFT_T(KC_QUOT),
         OSM(MOD_LSFT), LALT_T(KC_Z), KC_X,        ELI_C_KEY,     KC_V,            KC_B,            KC_N,           KC_M,           KC_COMM,  KC_DOT,       RALT_T(KC_SLSH), RSFT_T(KC_ENT),
                                                   MS_BTN1,       LSFT_T(KC_BSPC), TD(TD_LL),       RCTL_T(KC_ENT), RSFT_T(KC_SPC),
-                                                                 OSM(MOD_LALT),   OSM(MOD_LGUI),   LT(10, KC_ESC)
+                                                                 MS_BTN2,         OSM(MOD_LGUI),   LT(10, KC_ESC)
     ),
 
     // Symbols and numpad (hold A or ;)
