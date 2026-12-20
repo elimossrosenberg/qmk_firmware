@@ -54,7 +54,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
     [5] = LAYOUT(
         _______, _______, _______, _______, _______, _______, _______,    _______, _______, _______, _______, _______, _______, _______,
-        _______, OSM(MOD_LCTL | MOD_LSFT), LGUI(KC_PGDN), KC_NO, LGUI(KC_PGUP), _______, _______,    _______, LALT(KC_1), LALT(KC_2), LALT(KC_3), LALT(KC_4), LALT(KC_5), _______,
+        _______, OSM(MOD_LCTL | MOD_LSFT), LCTL(KC_LEFT), KC_NO, LCTL(KC_RGHT), _______, _______,    _______, LALT(KC_1), LALT(KC_2), LALT(KC_3), LALT(KC_4), LALT(KC_5), _______,
         _______, OSM(MOD_LCTL | MOD_LSFT), _______, OSM(MOD_LGUI), OSM(MOD_LGUI), _______, _______,    _______, LGUI(KC_LEFT), LGUI(KC_DOWN), LGUI(KC_UP), LGUI(KC_RIGHT), OSM(MOD_LALT | MOD_LSFT), _______,
         _______, _______, _______, _______, _______, _______,    LCTL(KC_1), LCTL(KC_2), LCTL(KC_3), LCTL(KC_4), LCTL(KC_5), _______,
         _______, _______, _______, _______, _______, _______,    _______, _______, _______, _______, _______, _______,

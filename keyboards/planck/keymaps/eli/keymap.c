@@ -60,7 +60,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [5] = LAYOUT_ortho_4x12(
-        _______, OSM(MOD_LCTL | MOD_LSFT), LGUI(KC_PGDN), _______, LGUI(KC_PGUP), _______,    LALT(KC_1), LALT(KC_2), LALT(KC_3), LALT(KC_4), LALT(KC_5), _______,
+        _______, OSM(MOD_LCTL | MOD_LSFT), LCTL(KC_LEFT), _______, LCTL(KC_RGHT), _______,    LALT(KC_1), LALT(KC_2), LALT(KC_3), LALT(KC_4), LALT(KC_5), _______,
         _______, OSM(MOD_LCTL | MOD_LSFT), _______, OSM(MOD_LGUI), OSM(MOD_LGUI), _______,    LGUI(KC_LEFT), LGUI(KC_DOWN), LGUI(KC_UP), LGUI(KC_RIGHT), OSM(MOD_LALT | MOD_LSFT), _______,
         OSM(MOD_LSFT | MOD_LCTL), OSM(MOD_LSFT | MOD_LCTL), _______, _______, _______, _______,    LCTL(KC_1), LCTL(KC_2), LCTL(KC_3), LCTL(KC_4), LCTL(KC_5), _______,
         _______, _______, _______, _______, _______, OSM(MOD_LCTL),    OSM(MOD_RCTL | MOD_RSFT), _______, _______, _______, _______, _______

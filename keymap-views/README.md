@@ -37,6 +37,18 @@ The seven typing boards share these base-layer keys. Tap to type the character o
 
 For shortcuts, hold O or apostrophe for 220 ms before pressing the next key. This lets you overlap letters and apostrophes in ordinary typing. Left Alt remains available by holding Z on the six larger keymaps or using the Dactyl’s left Alt key.
 
+## Switching desktops
+
+On the ErgoDox, Moonlander, Charybdis, Planck, Preonic and ID75, hold the first letter until its layer activates, then tap the second. All three pairs are available in the same firmware.
+
+| Desktop | Move left | Move right | Shortcut sent |
+| --- | --- | --- | --- |
+| macOS Spaces | E + W | E + R | Ctrl + ← / → |
+| Windows virtual desktops | D + S | D + F | Ctrl + Windows + ← / → |
+| GNOME workspaces | S + I | S + U | Super + Page Up / Page Down |
+
+The GNOME pair preserves the old E-layer shortcuts. S + I sends what E + R used to send, and S + U sends what E + W used to send.
+
 ## TESmart shortcuts
 
 Hold S until the editing layer activates, tap the indicated key, then release S. The KVM macro sends two Scroll Lock taps. Enter the PC number afterwards. For ordinary Scroll Lock, keep the indicated letter pressed as long as needed.

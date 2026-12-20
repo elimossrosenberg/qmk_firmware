@@ -79,7 +79,7 @@ const maps = {
       ],
       [
         "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR",
-        "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "LGUI(KC_PGDN)", "KC_NO", "LGUI(KC_PGUP)", "KC_TR", "KC_TR",
+        "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "LCTL(KC_LEFT)", "KC_NO", "LCTL(KC_RGHT)", "KC_TR", "KC_TR",
         "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "KC_TR", "OSM(MOD_LGUI)", "OSM(MOD_LGUI)", "KC_TR",
         "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR",
         "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR",
@@ -212,7 +212,7 @@ const maps = {
       ],
       [
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS",
-        "KC_TRNS", "OSM(MOD_LCTL|MOD_LSFT)", "LGUI(KC_PGDN)", "KC_NO", "LGUI(KC_PGUP)", "KC_TRNS", "KC_TRNS", "KC_TRNS", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TRNS",
+        "KC_TRNS", "OSM(MOD_LCTL|MOD_LSFT)", "LCTL(KC_LEFT)", "KC_NO", "LCTL(KC_RGHT)", "KC_TRNS", "KC_TRNS", "KC_TRNS", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TRNS",
         "KC_TRNS", "OSM(MOD_LCTL|MOD_LSFT)", "KC_TRNS", "OSM(MOD_LGUI)", "OSM(MOD_LGUI)", "KC_TRNS", "KC_TRNS", "KC_TRNS", "LGUI(KC_LEFT)", "LGUI(KC_DOWN)", "LGUI(KC_UP)", "LGUI(KC_RIGHT)", "OSM(MOD_LALT|MOD_LSFT)", "KC_TRNS",
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "LCTL(KC_1)", "LCTL(KC_2)", "LCTL(KC_3)", "LCTL(KC_4)", "LCTL(KC_5)", "KC_TRNS",
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS",
@@ -308,7 +308,7 @@ const maps = {
       ],
       [
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS",
-        "KC_TRNS", "OS_CS", "LGUI(KC_PGDN)", "KC_NO", "LGUI(KC_PGUP)", "KC_TRNS", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TRNS",
+        "KC_TRNS", "OS_CS", "LCTL(KC_LEFT)", "KC_NO", "LCTL(KC_RGHT)", "KC_TRNS", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TRNS",
         "KC_TRNS", "OS_CS", "KC_TRNS", "OSM(MOD_LGUI)", "OSM(MOD_LGUI)", "KC_TRNS", "LGUI(KC_LEFT)", "LGUI(KC_DOWN)", "LGUI(KC_UP)", "LGUI(KC_RIGHT)", "OS_AS", "KC_TRNS",
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "LCTL(KC_1)", "LCTL(KC_2)", "LCTL(KC_3)", "LCTL(KC_4)", "LCTL(KC_5)", "KC_TRNS",
         "KC_TRNS", "OSM(MOD_LCTL)", "KC_TRNS", "KC_TRNS", "OSM(MOD_RCTL|MOD_RSFT)",
@@ -394,7 +394,7 @@ const maps = {
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "LSFT(KC_TAB)", "KC_TAB", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS",
       ],
       [
-        "KC_TRNS", "OSM(MOD_LCTL|MOD_LSFT)", "LGUI(KC_PGDN)", "KC_TRNS", "LGUI(KC_PGUP)", "KC_TRNS", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TRNS",
+        "KC_TRNS", "OSM(MOD_LCTL|MOD_LSFT)", "LCTL(KC_LEFT)", "KC_TRNS", "LCTL(KC_RGHT)", "KC_TRNS", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TRNS",
         "KC_TRNS", "OSM(MOD_LCTL|MOD_LSFT)", "KC_TRNS", "OSM(MOD_LGUI)", "OSM(MOD_LGUI)", "KC_TRNS", "LGUI(KC_LEFT)", "LGUI(KC_DOWN)", "LGUI(KC_UP)", "LGUI(KC_RIGHT)", "OSM(MOD_LALT|MOD_LSFT)", "KC_TRNS",
         "OSM(MOD_LSFT|MOD_LCTL)", "OSM(MOD_LSFT|MOD_LCTL)", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "LCTL(KC_1)", "LCTL(KC_2)", "LCTL(KC_3)", "LCTL(KC_4)", "LCTL(KC_5)", "KC_TRNS",
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "OSM(MOD_LCTL)", "OSM(MOD_RCTL|MOD_RSFT)", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS",
@@ -475,7 +475,7 @@ const maps = {
       ],
       [
         "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR",
-        "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "LGUI(KC_PGDN)", "KC_TRANSPARENT", "LGUI(KC_PGUP)", "KC_TR", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TR",
+        "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "LCTL(KC_LEFT)", "KC_TRANSPARENT", "LCTL(KC_RGHT)", "KC_TR", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TR",
         "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "KC_TRANSPARENT", "OSM(MOD_LGUI)", "OSM(MOD_LGUI)", "KC_TR", "LGUI(KC_LEFT)", "LGUI(KC_DOWN)", "LGUI(KC_UP)", "LGUI(KC_RIGHT)", "OSM(MOD_LALT|MOD_LSFT)", "KC_TR",
         "OSM(MOD_LSFT|MOD_LCTL)", "OSM(MOD_LSFT|MOD_LCTL)", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "LCTL(KC_1)", "LCTL(KC_2)", "LCTL(KC_3)", "LCTL(KC_4)", "LCTL(KC_5)", "KC_TR",
         "KC_TR", "KC_TR", "KC_TR", "KC_TR", "OSM(MOD_LCTL)", "OSM(MOD_LCTL)", "OSM(MOD_RCTL|MOD_RSFT)", "OSM(MOD_RCTL|MOD_RSFT)", "KC_TR", "KC_TR", "KC_TR", "KC_TR",
@@ -561,7 +561,7 @@ const maps = {
       ],
       [
         "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR",
-        "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "LGUI(KC_PGDN)", "KC_TRANSPARENT", "LGUI(KC_PGUP)", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TR",
+        "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "LCTL(KC_LEFT)", "KC_TRANSPARENT", "LCTL(KC_RGHT)", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "LALT(KC_1)", "LALT(KC_2)", "LALT(KC_3)", "LALT(KC_4)", "LALT(KC_5)", "KC_TR",
         "KC_TR", "OSM(MOD_LCTL|MOD_LSFT)", "KC_TRANSPARENT", "OSM(MOD_LGUI)", "OSM(MOD_LGUI)", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "LGUI(KC_LEFT)", "LGUI(KC_DOWN)", "LGUI(KC_UP)", "LGUI(KC_RIGHT)", "OSM(MOD_LALT|MOD_LSFT)", "KC_TR",
         "OSM(MOD_LSFT|MOD_LCTL)", "OSM(MOD_LSFT|MOD_LCTL)", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "LCTL(KC_1)", "LCTL(KC_2)", "LCTL(KC_3)", "LCTL(KC_4)", "LCTL(KC_5)", "KC_TR",
         "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR", "KC_TR",

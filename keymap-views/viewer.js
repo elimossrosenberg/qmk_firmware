@@ -382,7 +382,7 @@
     '0 → KVM  ·  '+(statusLeds(id) || id==='charybdis'?'R':'W')+' → Scroll Lock',
     'H J K L for arrows  ·  Y U I O for End, Page Down, Page Up, Home',
     'J K L ; → panes  ·  N M , . / → windows 0–4',
-    'H J K L → GUI + arrows  ·  Y through P → Alt + 1–5',
+    'W / R → macOS Space left / right  ·  H J K L → GUI + arrows  ·  Y through P → Alt + 1–5',
     'M → Ctrl + W  ·  Comma → exit Vim terminal mode',
     'U I O → F7–F9  ·  J K L → F4–F6  ·  M , . → F1–F3',
     'Y U I O P and the key after P → GUI + 1–6',
@@ -474,6 +474,9 @@
     if (id==='np21') notes.push('All 24 switch positions are shown. Tap the top-right key to advance through the layers. Use the key to its left to step back.')
     if (id==='planck' && view===2) notes.push('Release S after the two Scroll Lock taps. Hold A and use M, comma, period or J for PCs 1–4.')
     if (id==='preonic' && view===0) notes.push('Backspace and Space each appear twice to support wide keys. Double-tap the Leader beside Backspace for Esc.')
+    if (comboTerm && view===2) notes.push('GNOME workspaces · S + I moves left, S + U moves right.')
+    if (comboTerm && view===3) notes.push('Windows desktops · D + S moves left, D + F moves right.')
+    if (comboTerm && view===5) notes.push('macOS Spaces · E + W moves left, E + R moves right. For GNOME, use S + I or S + U.')
     if (view===combos && basePairs.length!==pairs.length) {
       notes.push('Use J + P for +. The C + M combo expects plain C, but this map uses a layer tap for C.')
     }

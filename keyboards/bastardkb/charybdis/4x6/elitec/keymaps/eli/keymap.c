@@ -70,7 +70,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Desktop shortcuts (hold E)
     [5] = LAYOUT(
         _______,  _______,  _______,       _______,       _______,       _______,      _______,       _______,                  _______,     _______,        _______,    _______,
-        _______,  OS_CS,    LGUI(KC_PGDN), KC_NO,         LGUI(KC_PGUP), _______,      LALT(KC_1),    LALT(KC_2),               LALT(KC_3),  LALT(KC_4),     LALT(KC_5), _______,
+        _______,  OS_CS,    LCTL(KC_LEFT), KC_NO,         LCTL(KC_RGHT), _______,      LALT(KC_1),    LALT(KC_2),               LALT(KC_3),  LALT(KC_4),     LALT(KC_5), _______,
         _______,  OS_CS,    _______,       OSM(MOD_LGUI), OSM(MOD_LGUI), _______,      LGUI(KC_LEFT), LGUI(KC_DOWN),            LGUI(KC_UP), LGUI(KC_RIGHT), OS_AS,      _______,
         _______,  _______,  _______,       _______,       _______,       _______,      LCTL(KC_1),    LCTL(KC_2),               LCTL(KC_3),  LCTL(KC_4),     LCTL(KC_5), _______,
                                            _______,       OSM(MOD_LCTL), _______,      _______,       OSM(MOD_RCTL | MOD_RSFT),
