@@ -357,6 +357,10 @@
       if (special[i]) return special[i]
     }
     if (id==='gmmk' && i===11) return 'Dial press'
+    if (id==='preonic') {
+      const special = {11:'Top-right Leader',47:'Outer Enter',51:'Thumb Leader',56:'Thumb Enter',59:'Bottom-right Leader'}
+      if (special[i]) return special[i]
+    }
     if (id==='planck' && i===43) return 'Thumb Enter'
     if (id==='moonlander' && i===70) return 'Thumb Enter'
     return cap.face
@@ -396,6 +400,9 @@
       examples[2]+='  ·  4 / 5 → select left / right'
       examples[10]='Top right → bootloader  ·  Backspace / Leader → Home / End'
     }
+  } else if (id==='preonic') {
+    examples[2]+='  ·  Backspace → copy  ·  Thumb Leader or Space → paste'
+    examples[10]='Shift / Z / X → vol− / mute / vol+  ·  I → Scroll Lock  ·  K → bootloader'
   } else if (id==='planck') {
     examples[2]='Thumb Enter (right of Space) → KVM  ·  W → Scroll Lock'
     examples[10]='I → Scroll Lock  ·  Shift / Z / X → vol− / mute / vol+'
@@ -465,6 +472,7 @@
     if (id==='bface') notes.push('Experimental ATmega32A build with BootloadHID. Verify the wiring before using it. The standard YMD09 uses an ATmega32U4.')
     if (id==='np21') notes.push('All 24 switch positions are shown. Tap the top-right key to advance through the layers. Use the key to its left to step back.')
     if (id==='planck' && view===2) notes.push('Release S after the two Scroll Lock taps. Hold A and use M, comma, period or J for PCs 1–4.')
+    if (id==='preonic' && view===0) notes.push('Backspace and Space each appear twice to support wide keys. Double-tap the Leader beside Backspace for Esc.')
     if (view===combos && basePairs.length!==pairs.length) {
       notes.push('Use J + P for +. The C + M combo expects plain C, but this map uses a layer tap for C.')
     }

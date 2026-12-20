@@ -8,7 +8,7 @@ Open [index.html](index.html) in a browser to pick a keyboard. From the reposito
 | [Moonlander](moonlander.html) | [eli](../keyboards/zsa/moonlander/keymaps/eli/keymap.c) · [thumbs and LEDs](../keyboards/zsa/moonlander/keymaps/eli/readme.md) | 11 |
 | [Charybdis 4×6](charybdis.html) | [eli](../keyboards/bastardkb/charybdis/4x6/elitec/keymaps/eli/keymap.c) | 11 |
 | [Planck Rev6 Drop](planck.html) | [eli](../keyboards/planck/keymaps/eli/keymap.c) · [shortcuts](../keyboards/planck/keymaps/eli/readme.md) | 11 |
-| [Preonic](preonic.html) | [eli](../keyboards/preonic/keymaps/eli/keymap.c) | 11 |
+| [Preonic](preonic.html) | [eli](../keyboards/preonic/keymaps/eli/keymap.c) · [thumb keys and wide keys](../keyboards/preonic/keymaps/eli/readme.md) | 11 |
 | [ID75](id75.html) | [eli](../keyboards/idobao/id75/keymaps/eli/keymap.c) | 11 |
 | [Dactyl ManuForm 5×6](dactyl.html) | [eli](../keyboards/handwired/dactyl_manuform/5x6/keymaps/eli/keymap.c) | 3 |
 | [GMMK Numpad](gmmk.html) | [default](../keyboards/gmmk/numpad/keymaps/default/keymap.c), also used by the VIA build | 2 |
