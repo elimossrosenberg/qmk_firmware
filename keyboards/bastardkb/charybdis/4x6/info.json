@@ -5,8 +5,7 @@
         "bootmagic": true,
         "extrakey": true,
         "mousekey": false,
-        "pointing_device": true,
-        "rgb_matrix": true
+        "pointing_device": true
     },
     "rgb_matrix": {
         "driver": "ws2812",

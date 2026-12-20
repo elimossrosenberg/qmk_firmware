@@ -3,6 +3,9 @@
     "eeprom": {
         "driver": "spi"
     },
+    "features": {
+        "rgb_matrix": true
+    },
     "matrix_pins": {
         "cols": ["B0", "B1", "B10", "B3", "B4", "B5"],
         "rows": ["B15", "A2", "B8", "A8", "B9"]
