@@ -378,7 +378,7 @@
     select.append(group)
   }
   const examples = [
-    '', 'U I O → 7 8 9  ·  J K L → 4 5 6  ·  M , . → 1 2 3',
+    '', 'U I O → 7 8 9  ·  J K L → 4 5 6  ·  N M , . → 0 1 2 3  ·  Slash → decimal',
     '0 → KVM  ·  '+(statusLeds(id) || id==='charybdis'?'R':'W')+' → Scroll Lock',
     'H J K L for arrows  ·  Y U I O for End, Page Down, Page Up, Home',
     'J K L ; → panes  ·  N M , . / → windows 0–4',

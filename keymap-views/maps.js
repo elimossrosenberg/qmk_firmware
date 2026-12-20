@@ -31,7 +31,7 @@ const maps = {
         "KC_SLASH", "KC_F6", "KC_F7", "KC_F8", "KC_F9", "KC_F10", "KC_F11",
         "KC_EQUAL", "KC_SLASH", "KC_7", "KC_8", "KC_9", "KC_MINUS", "KC_F12",
         "KC_ASTR", "KC_4", "KC_5", "KC_6", "KC_PLUS", "KC_EQUAL",
-        "KC_TR", "KC_0", "KC_1", "KC_2", "KC_3", "KC_SLASH", "RCTL_T(KC_KP_ENTER)",
+        "KC_TR", "KC_0", "KC_1", "KC_2", "KC_3", "KC_DOT", "RCTL_T(KC_KP_ENTER)",
         "KC_0", "KC_KP_0", "KC_DOT", "KC_EQUAL", "QK_LEAD",
         "KC_TR", "TOGGLE_LAYER_COLOR_XX", "KC_TR", "KC_TR", "KC_KP_ENTER", "KC_0",
       ],
@@ -182,7 +182,7 @@ const maps = {
         "TG(1)", "KC_F1", "KC_F2", "KC_F3", "KC_F4", "KC_F5", "KC_TRNS", "KC_SLASH", "KC_F6", "KC_F7", "KC_F8", "KC_F9", "KC_F10", "KC_F11",
         "KC_TRNS", "KC_AMPR", "KC_CIRC", "KC_LBRC", "KC_RBRC", "KC_GRAVE", "KC_PIPE", "KC_EQUAL", "KC_SLASH", "KC_7", "KC_8", "KC_9", "KC_MINUS", "KC_F12",
         "KC_AT", "KC_AT", "KC_DLR", "KC_LPRN", "KC_RPRN", "KC_TILD", "KC_BSLS", "KC_TRNS", "KC_ASTR", "KC_4", "KC_5", "KC_6", "KC_PLUS", "KC_EQUAL",
-        "KC_TRNS", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_SLASH", "RCTL_T(KC_KP_ENTER)",
+        "KC_TRNS", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_DOT", "RCTL_T(KC_KP_ENTER)",
         "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_TRNS", "KC_0", "KC_KP_0", "KC_DOT", "KC_EQUAL", "QK_LEAD",
         "KC_TRNS", "KC_ESC", "KC_TRNS", "KC_TRNS", "KC_KP_ENTER", "KC_0",
       ],
@@ -278,7 +278,7 @@ const maps = {
         "TG(1)", "KC_F1", "KC_F2", "KC_F3", "KC_F4", "KC_F5", "KC_F6", "KC_F7", "KC_F8", "KC_F9", "KC_F10", "KC_F11",
         "KC_BSLS", "KC_AMPR", "KC_CIRC", "KC_LBRC", "KC_RBRC", "KC_GRAVE", "KC_SLASH", "KC_7", "KC_8", "KC_9", "KC_MINUS", "KC_F12",
         "KC_AT", "KC_AT", "KC_DLR", "KC_LPRN", "KC_RPRN", "KC_TILD", "KC_ASTR", "KC_4", "KC_5", "KC_6", "KC_PLUS", "KC_EQUAL",
-        "KC_TRNS", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_SLASH", "RCTL_T(KC_PENT)",
+        "KC_TRNS", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_DOT", "RCTL_T(KC_PENT)",
         "KC_PIPE", "KC_TRNS", "KC_ESC", "KC_PENT", "KC_0",
         "KC_P0", "KC_DOT", "KC_EQUAL",
       ],
@@ -372,7 +372,7 @@ const maps = {
       [
         "KC_TAB", "KC_AMPR", "KC_CIRC", "KC_LBRC", "KC_RBRC", "KC_GRAVE", "KC_SLASH", "KC_7", "KC_8", "KC_9", "KC_MINUS", "KC_F12",
         "KC_AT", "KC_AT", "KC_DLR", "KC_LPRN", "KC_RPRN", "KC_TILD", "KC_ASTR", "KC_4", "KC_5", "KC_6", "KC_PLUS", "KC_EQUAL",
-        "OSM(MOD_LSFT)", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_SLASH", "KC_KP_ENTER",
+        "OSM(MOD_LSFT)", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_DOT", "KC_KP_ENTER",
         "KC_LCTL", "KC_LGUI", "KC_LALT", "MO(_FN)", "KC_ESC", "KC_BSPC", "KC_0", "KC_0", "KC_0", "KC_DOT", "KC_EQUAL", "QK_LEAD",
       ],
       [
@@ -448,8 +448,8 @@ const maps = {
       [
         "TG(1)", "KC_F1", "KC_F2", "KC_F3", "KC_F4", "KC_F5", "KC_F6", "KC_F7", "KC_F8", "KC_F9", "KC_F10", "KC_F11",
         "KC_TAB", "KC_AMPR", "KC_CIRC", "KC_LEFT_BRACKET", "KC_RIGHT_BRACKET", "KC_GRAVE", "KC_SLASH", "KC_7", "KC_8", "KC_9", "KC_MINUS", "KC_F12",
-        "KC_AT", "KC_AT", "KC_DLR", "KC_LPRN", "KC_RPRN", "KC_TILD", "KC_QUOTE", "KC_4", "KC_5", "KC_6", "KC_PLUS", "KC_EQUAL",
-        "OSM(MOD_LSFT)", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_ASTR", "RCTL_T(KC_PENT)",
+        "KC_AT", "KC_AT", "KC_DLR", "KC_LPRN", "KC_RPRN", "KC_TILD", "KC_ASTR", "KC_4", "KC_5", "KC_6", "KC_PLUS", "KC_EQUAL",
+        "OSM(MOD_LSFT)", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_0", "KC_1", "KC_2", "KC_3", "KC_DOT", "RCTL_T(KC_PENT)",
         "KC_LCTL", "KC_LGUI", "KC_LALT", "LT(10,KC_ESC)", "KC_TR", "KC_TR", "KC_0", "KC_0", "KC_PENT", "KC_DOT", "KC_EQUAL", "QK_LEAD",
       ],
       [
@@ -535,7 +535,7 @@ const maps = {
         "TG(1)", "KC_F1", "KC_F2", "KC_F3", "KC_F4", "KC_F5", "KC_TR", "KC_TR", "KC_TR", "KC_F6", "KC_F7", "KC_F8", "KC_F9", "KC_F10", "KC_F11",
         "KC_TAB", "KC_AMPR", "KC_CIRC", "KC_LEFT_BRACKET", "KC_RIGHT_BRACKET", "KC_GRAVE", "KC_TR", "KC_TR", "KC_TR", "KC_SLASH", "KC_7", "KC_8", "KC_9", "KC_MINUS", "KC_F12",
         "KC_AT", "KC_AT", "KC_DLR", "KC_LPRN", "KC_RPRN", "KC_TILD", "KC_TR", "KC_TR", "KC_TR", "KC_ASTR", "KC_4", "KC_5", "KC_6", "KC_PLUS", "KC_EQUAL",
-        "OSM(MOD_LSFT)", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_TR", "KC_TR", "KC_TR", "KC_0", "KC_1", "KC_2", "KC_3", "KC_SLASH", "KC_KP_ENTER",
+        "OSM(MOD_LSFT)", "KC_HASH", "KC_PERC", "KC_LCBR", "KC_RCBR", "KC_EXLM", "KC_TR", "KC_TR", "KC_TR", "KC_0", "KC_1", "KC_2", "KC_3", "KC_DOT", "KC_KP_ENTER",
         "KC_LCTL", "KC_LGUI", "KC_LALT", "MO(_FN)", "KC_ESC", "KC_BSPC", "KC_TR", "KC_TR", "KC_TR", "KC_0", "KC_0", "KC_0", "KC_DOT", "KC_EQUAL", "QK_LEAD",
       ],
       [

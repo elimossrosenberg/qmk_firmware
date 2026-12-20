@@ -20,7 +20,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         TG(1), KC_F1, KC_F2, KC_F3, KC_F4, KC_F5, _______,    KC_SLASH, KC_F6, KC_F7, KC_F8, KC_F9, KC_F10, KC_F11,
         _______, KC_AMPR, KC_CIRC, KC_LBRC, KC_RBRC, KC_GRAVE, KC_PIPE,    KC_EQUAL, KC_SLASH, KC_7, KC_8, KC_9, KC_MINUS, KC_F12,
         KC_AT, KC_AT, KC_DLR, KC_LPRN, KC_RPRN, KC_TILD, KC_BSLS,    _______, KC_ASTR, KC_4, KC_5, KC_6, KC_PLUS, KC_EQUAL,
-        _______, KC_HASH, KC_PERC, KC_LCBR, KC_RCBR, KC_EXLM,    KC_0, KC_1, KC_2, KC_3, KC_SLASH, RCTL_T(KC_KP_ENTER),
+        _______, KC_HASH, KC_PERC, KC_LCBR, KC_RCBR, KC_EXLM,    KC_0, KC_1, KC_2, KC_3, KC_DOT, RCTL_T(KC_KP_ENTER),
         _______, _______, _______, _______, _______, _______,    _______, KC_0, KC_KP_0, KC_DOT, KC_EQUAL, QK_LEAD,
         _______, KC_ESC, _______,    _______, KC_KP_ENTER, KC_0
     ),
