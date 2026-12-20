@@ -490,8 +490,8 @@
     if(view===0) {
       if (id==='np21') item('Top right toggles layers')
       else item('Layer on hold','cool')
+      if(base.some(key=>key.mod)) item('Modifier on hold','warm')
       if(comboTerm) {
-        item('Modifier on hold','warm')
         item('One-shot','dot')
         item('2× Double tap')
       }

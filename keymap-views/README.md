@@ -10,7 +10,7 @@ Open [index.html](index.html) in a browser to pick a keyboard. From the reposito
 | [Planck Rev6 Drop](planck.html) | [eli](../keyboards/planck/keymaps/eli/keymap.c) · [shortcuts](../keyboards/planck/keymaps/eli/readme.md) | 11 |
 | [Preonic](preonic.html) | [eli](../keyboards/preonic/keymaps/eli/keymap.c) | 11 |
 | [ID75](id75.html) | [eli](../keyboards/idobao/id75/keymaps/eli/keymap.c) | 11 |
-| [Dactyl ManuForm 5×6](dactyl.html) | [default](../keyboards/handwired/dactyl_manuform/5x6/keymaps/default/keymap.c) | 3 |
+| [Dactyl ManuForm 5×6](dactyl.html) | [eli](../keyboards/handwired/dactyl_manuform/5x6/keymaps/eli/keymap.c) | 3 |
 | [GMMK Numpad](gmmk.html) | [default](../keyboards/gmmk/numpad/keymaps/default/keymap.c), also used by the VIA build | 2 |
 | [NovelPad](novelpad.html) | [eli](../keyboards/novelkeys/novelpad/keymaps/eli/keymap.c) | 3 |
 | [YMDK NP21](np21.html) | [eli](../keyboards/ymdk/np21/keymaps/eli/keymap.c) | 4 |
@@ -24,6 +24,18 @@ Open [index.html](index.html) in a browser to pick a keyboard. From the reposito
 - The maps show one layer over the base. They use the source files in this checkout. Saved VIA remaps and other settings on a connected device can differ.
 - The ErgoDox and Moonlander views show the three right-hand LEDs. On the ErgoDox, layers 6 and 10 have no direct hold key on the base layer. The Moonlander uses G and Esc.
 - On the six full typing maps with **Combos** and **Leader** in the menu, J+P types `+`. The Charybdis, Moonlander and Planck also accept C+M. The other three expect plain C in the combo while their physical key uses a layer tap.
+
+## Right-hand modifiers
+
+The seven typing boards share these base-layer keys. Tap to type the character or hold for the modifier.
+
+| Tap | Hold |
+| --- | --- |
+| O | Right Ctrl |
+| Apostrophe (`'`) | Right Shift |
+| Slash (`/`) | Right Alt (AltGr on some host layouts) |
+
+For a quick capital, keep apostrophe down through the other key’s release. For a contraction, release apostrophe first. Let O settle for 220 ms before pressing a Ctrl shortcut. Left Alt remains available by holding Z on the six larger keymaps or using the Dactyl’s left Alt key.
 
 ## TESmart shortcuts
 
@@ -44,6 +56,7 @@ Run these from the repository root. QMK places the resulting firmware files ther
 ```sh
 qmk compile -kb zsa/moonlander -km eli
 qmk compile -kb planck/rev6_drop -km eli
+qmk compile -kb handwired/dactyl_manuform/5x6 -km eli
 qmk compile -kb ymdk/np21 -km eli
 qmk compile -kb ymdk/np24/u4rgb6 -km eli
 qmk compile -kb novelkeys/novelpad -km eli

@@ -813,6 +813,8 @@ bool get_permissive_hold(uint16_t keycode, keyrecord_t *record) {
         // case LT(7, KC_R):
         // case LT(6, KC_G):
         // case LT(0, KC_NO):
+        // Shift on a nested key tap, but keep the apostrophe when it is released first.
+        case RSFT_T(KC_QUOT):
         case LALT_T(KC_Z):
         case LALT_T(KC_SLASH):
         case RALT_T(KC_SLASH):

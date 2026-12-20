@@ -38,7 +38,7 @@ BOARDS = {
     'preonic': Board('Preonic', 'preonic', 'LAYOUT_preonic_grid', (12,) * 5, 11, shortcuts=True),
     'id75': Board('ID75', 'idobao/id75', 'LAYOUT_ortho_5x15', (15,) * 5, 11, shortcuts=True),
     'dactyl': Board('Dactyl ManuForm 5×6', 'handwired/dactyl_manuform/5x6', 'LAYOUT_5x6',
-                    (12, 12, 12, 12, 4, 4, 4, 4), 3, 'default', 'keyboard.json'),
+                    (12, 12, 12, 12, 4, 4, 4, 4), 3, geometry='keyboard.json'),
     'gmmk': Board('GMMK Numpad', 'gmmk/numpad', 'LAYOUT', (4, 4, 4, 4, 2), 2, 'default', 'keyboard.json'),
     'novelpad': Board('NovelPad', 'novelkeys/novelpad', 'LAYOUT_ortho_5x4', (4,) * 5, 3),
     'np21': Board('YMDK NP21', 'ymdk/np21', 'LAYOUT_ortho_6x4', (4,) * 6, 4),
