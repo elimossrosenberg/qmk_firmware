@@ -20,8 +20,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     // Typing
     [0] = LAYOUT(
         TG(1),         KC_1,         KC_2,        KC_3,          KC_4,            KC_5,            KC_6,           KC_7,           KC_8,     KC_9,         KC_0,            TD(TD_AP),
-        CTL_SFT_TAB,   KC_Q,         LT(7, KC_W), LT(5, KC_E),   LT(8, KC_R),     KC_T,            KC_Y,           KC_U,           KC_I,     RCTL_T(KC_O), KC_P,            KC_BSLS,
-        OSM(MOD_LCTL), LT(1, KC_A),  LT(2, KC_S), LT(3, KC_D),   LT(4, KC_F),     LT(6, KC_G),     KC_H,           KC_J,           KC_K,     KC_L,         LT(1, KC_SCLN),  RSFT_T(KC_QUOT),
+        CTL_SFT_TAB,   KC_Q,         LT(7, KC_W), LT(5, KC_E),   LT(8, KC_R),     KC_T,            KC_Y,           KC_U,           KC_I,     RGUI_T(KC_O), KC_P,            KC_BSLS,
+        OSM(MOD_LCTL), LT(1, KC_A),  LT(2, KC_S), LT(3, KC_D),   LT(4, KC_F),     LT(6, KC_G),     KC_H,           KC_J,           KC_K,     KC_L,         LT(1, KC_SCLN),  RCTL_T(KC_QUOT),
         OSM(MOD_LSFT), LALT_T(KC_Z), KC_X,        ELI_C_KEY,     KC_V,            KC_B,            KC_N,           KC_M,           KC_COMM,  KC_DOT,       RALT_T(KC_SLSH), RSFT_T(KC_ENT),
                                                   MS_BTN1,       LSFT_T(KC_BSPC), TD(TD_LL),       RCTL_T(KC_ENT), RSFT_T(KC_SPC),
                                                                  MS_BTN2,         OSM(MOD_LGUI),   LT(10, KC_ESC)

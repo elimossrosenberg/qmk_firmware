@@ -31,11 +31,11 @@ The seven typing boards share these base-layer keys. Tap to type the character o
 
 | Tap | Hold |
 | --- | --- |
-| O | Right Ctrl |
-| Apostrophe (`'`) | Right Shift |
+| O | Right GUI (Right Command on Mac) |
+| Apostrophe (`'`) | Right Ctrl |
 | Slash (`/`) | Right Alt (AltGr on some host layouts) |
 
-For a quick capital, keep apostrophe down through the other key’s release. For a contraction, release apostrophe first. Let O settle for 220 ms before pressing a Ctrl shortcut. Left Alt remains available by holding Z on the six larger keymaps or using the Dactyl’s left Alt key.
+For shortcuts, hold O or apostrophe for 220 ms before pressing the next key. This lets you overlap letters and apostrophes in ordinary typing. Left Alt remains available by holding Z on the six larger keymaps or using the Dactyl’s left Alt key.
 
 ## TESmart shortcuts
 

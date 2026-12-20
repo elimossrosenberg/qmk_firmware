@@ -15,8 +15,8 @@ const maps = {
         "OSM(MOD_LALT|MOD_LCTL)", "OSM(MOD_LGUI)", "OSM(MOD_LCTL|MOD_LALT)", "OSM(MOD_LALT)", "OSM(MOD_LALT|MOD_LSFT)",
         "TD(TD_AP)", "OSM(MOD_RALT)", "KC_HOME", "LSFT_T(KC_BSPC)", "TD(TD_LL)", "KC_END",
         "KC_DEL", "KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "TD(TD_AP)",
-        "TD(TD_TT)", "KC_Y", "KC_U", "KC_I", "RCTL_T(KC_O)", "KC_P", "KC_BSLS",
-        "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SEMICOLON)", "RSFT_T(KC_QUOT)",
+        "TD(TD_TT)", "KC_Y", "KC_U", "KC_I", "RGUI_T(KC_O)", "KC_P", "KC_BSLS",
+        "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SEMICOLON)", "RCTL_T(KC_QUOT)",
         "TT(1)", "KC_N", "KC_M", "KC_COMMA", "KC_DOT", "RALT_T(KC_SLSH)", "RSFT_T(KC_ENTER)",
         "MT(MOD_LCTL|MOD_LGUI,KC_6)", "CALT_BREAK", "COSM", "KC_ESC", "QK_LEAD",
         "KC_PGDN", "KC_PGUP", "KC_HOME", "KC_END", "RCTL_T(KC_ENTER)", "RSFT_T(KC_SPACE)",
@@ -172,8 +172,8 @@ const maps = {
     layers: [
       [
         "TG(1)", "KC_1", "KC_2", "KC_3", "KC_4", "KC_5", "KC_INSERT", "KC_DEL", "KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "TD(TD_AP)",
-        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "TD(TD_VIM)", "TD(TD_TT)", "KC_Y", "KC_U", "KC_I", "RCTL_T(KC_O)", "KC_P", "KC_BSLS",
-        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "TD(TD_VS)", "TT(1)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SEMICOLON)", "RSFT_T(KC_QUOT)",
+        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "TD(TD_VIM)", "TD(TD_TT)", "KC_Y", "KC_U", "KC_I", "RGUI_T(KC_O)", "KC_P", "KC_BSLS",
+        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "TD(TD_VS)", "TT(1)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SEMICOLON)", "RCTL_T(KC_QUOT)",
         "OSM(MOD_LSFT)", "LALT_T(KC_Z)", "KC_X", "ELI_C_KEY", "KC_V", "KC_B", "KC_N", "KC_M", "KC_COMMA", "KC_DOT", "RALT_T(KC_SLSH)", "RSFT_T(KC_ENT)",
         "OSM(MOD_LALT|MOD_LCTL)", "OSM(MOD_LGUI)", "OSM(MOD_LCTL|MOD_LALT)", "OSM(MOD_LALT)", "OSM(MOD_LALT|MOD_LSFT)", "TD(TD_AP)", "KC_PGUP", "MT(MOD_LCTL|MOD_LGUI,KC_6)", "CALT_BREAK", "COSM", "LT(10,KC_ESC)", "QK_LEAD",
         "LSFT_T(KC_BSPC)", "TD(TD_LL)", "KC_END", "KC_PGDN", "RCTL_T(KC_ENT)", "RSFT_T(KC_SPC)",
@@ -268,8 +268,8 @@ const maps = {
     layers: [
       [
         "TG(1)", "KC_1", "KC_2", "KC_3", "KC_4", "KC_5", "KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "TD(TD_AP)",
-        "CTL_SFT_TAB", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_Y", "KC_U", "KC_I", "RCTL_T(KC_O)", "KC_P", "KC_BSLS",
-        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RSFT_T(KC_QUOT)",
+        "CTL_SFT_TAB", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_Y", "KC_U", "KC_I", "RGUI_T(KC_O)", "KC_P", "KC_BSLS",
+        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RCTL_T(KC_QUOT)",
         "OSM(MOD_LSFT)", "LALT_T(KC_Z)", "KC_X", "ELI_C_KEY", "KC_V", "KC_B", "KC_N", "KC_M", "KC_COMM", "KC_DOT", "RALT_T(KC_SLSH)", "RSFT_T(KC_ENT)",
         "MS_BTN1", "LSFT_T(KC_BSPC)", "TD(TD_LL)", "RCTL_T(KC_ENT)", "RSFT_T(KC_SPC)",
         "MS_BTN2", "OSM(MOD_LGUI)", "LT(10,KC_ESC)",
@@ -364,8 +364,8 @@ const maps = {
     leaderTimeout: 500,
     layers: [
       [
-        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_Y", "KC_U", "KC_I", "RCTL_T(KC_O)", "KC_P", "KC_BSLS",
-        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RSFT_T(KC_QUOT)",
+        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_Y", "KC_U", "KC_I", "RGUI_T(KC_O)", "KC_P", "KC_BSLS",
+        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RCTL_T(KC_QUOT)",
         "OSM(MOD_LSFT)", "LALT_T(KC_Z)", "KC_X", "ELI_C_KEY", "KC_V", "KC_B", "KC_N", "KC_M", "KC_COMM", "KC_DOT", "RALT_T(KC_SLSH)", "RSFT_T(KC_ENT)",
         "OSM(MOD_LALT|MOD_LCTL)", "OSM(MOD_LGUI)", "OSM(MOD_LCTL|MOD_LALT)", "OSM(MOD_LALT)", "QK_LEAD", "LSFT_T(KC_BSPC)", "KC_SPC", "RCTL_T(KC_ENT)", "MO(_FN)", "COSM", "KC_ESC", "QK_LEAD",
       ],
@@ -440,8 +440,8 @@ const maps = {
     layers: [
       [
         "TG(1)", "KC_1", "KC_2", "KC_3", "KC_4", "KC_5", "KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "QK_LEAD",
-        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_Y", "KC_U", "KC_I", "RCTL_T(KC_O)", "KC_P", "KC_BSLS",
-        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RSFT_T(KC_QUOT)",
+        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_Y", "KC_U", "KC_I", "RGUI_T(KC_O)", "KC_P", "KC_BSLS",
+        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RCTL_T(KC_QUOT)",
         "OSM(MOD_LSFT)", "LALT_T(KC_Z)", "KC_X", "LT(9,KC_C)", "KC_V", "KC_B", "KC_N", "KC_M", "KC_COMM", "KC_DOT", "RALT_T(KC_SLSH)", "RSFT_T(KC_ENT)",
         "OSM(MOD_LCTL|MOD_LALT)", "OSM(MOD_LGUI)", "OSM(MOD_LALT)", "TD(TD_LL)", "LSFT_T(KC_BSPC)", "LSFT_T(KC_BSPC)", "RSFT_T(KC_SPC)", "RSFT_T(KC_SPC)", "RCTL_T(KC_ENT)", "COSM", "LT(10,KC_ESC)", "QK_LEAD",
       ],
@@ -526,8 +526,8 @@ const maps = {
     layers: [
       [
         "TG(1)", "KC_1", "KC_2", "KC_3", "KC_4", "KC_5", "KC_TR", "KC_TR", "KC_TR", "KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "TD(TD_AP)",
-        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_TR", "KC_TR", "KC_TR", "KC_Y", "KC_U", "KC_I", "RCTL_T(KC_O)", "KC_P", "KC_EQUAL",
-        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_TR", "KC_TR", "KC_TR", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RSFT_T(KC_QUOT)",
+        "MT(MOD_LCTL|MOD_LSFT,KC_TAB)", "KC_Q", "LT(7,KC_W)", "LT(5,KC_E)", "LT(8,KC_R)", "KC_T", "KC_TR", "KC_TR", "KC_TR", "KC_Y", "KC_U", "KC_I", "RGUI_T(KC_O)", "KC_P", "KC_EQUAL",
+        "OSM(MOD_LCTL)", "LT(1,KC_A)", "LT(2,KC_S)", "LT(3,KC_D)", "LT(4,KC_F)", "LT(6,KC_G)", "KC_TR", "KC_TR", "KC_TR", "KC_H", "KC_J", "KC_K", "KC_L", "LT(1,KC_SCLN)", "RCTL_T(KC_QUOT)",
         "OSM(MOD_LSFT)", "LALT_T(KC_Z)", "KC_X", "LT(9,KC_C)", "KC_V", "KC_B", "KC_TR", "KC_TR", "KC_TR", "KC_N", "KC_M", "KC_COMM", "KC_DOT", "RALT_T(KC_SLSH)", "RSFT_T(KC_ENT)",
         "OSM(MOD_LSFT|MOD_LALT)", "OSM(MOD_LSFT|MOD_LALT)", "OSM(MOD_LSFT|MOD_LALT)", "OSM(MOD_LALT)", "LSFT_T(KC_BACKSPACE)", "LSFT_T(KC_BACKSPACE)", "KC_TR", "QK_LEAD", "KC_TR", "RSFT_T(KC_SPACE)", "RSFT_T(KC_SPACE)", "MO(_FN)", "COSM", "COSM", "COSM",
       ],
@@ -610,8 +610,8 @@ const maps = {
     layers: [
       [
         "KC_ESC", "KC_1", "KC_2", "KC_3", "KC_4", "KC_5", "KC_6", "KC_7", "KC_8", "KC_9", "KC_0", "KC_BSPC",
-        "KC_TAB", "KC_Q", "KC_W", "KC_E", "KC_R", "KC_T", "KC_Y", "KC_U", "KC_I", "RCTL_T(KC_O)", "KC_P", "KC_MINS",
-        "KC_LSFT", "KC_A", "KC_S", "KC_D", "KC_F", "KC_G", "KC_H", "KC_J", "KC_K", "KC_L", "KC_SCLN", "RSFT_T(KC_QUOT)",
+        "KC_TAB", "KC_Q", "KC_W", "KC_E", "KC_R", "KC_T", "KC_Y", "KC_U", "KC_I", "RGUI_T(KC_O)", "KC_P", "KC_MINS",
+        "KC_LSFT", "KC_A", "KC_S", "KC_D", "KC_F", "KC_G", "KC_H", "KC_J", "KC_K", "KC_L", "KC_SCLN", "RCTL_T(KC_QUOT)",
         "KC_LCTL", "KC_Z", "KC_X", "KC_C", "KC_V", "KC_B", "KC_N", "KC_M", "KC_COMM", "KC_DOT", "RALT_T(KC_SLSH)", "KC_BSLS",
         "KC_LBRC", "KC_RBRC", "KC_PLUS", "KC_EQL",
         "RAISE", "KC_SPC", "KC_ENT", "LOWER",

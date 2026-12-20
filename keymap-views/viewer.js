@@ -69,8 +69,8 @@
     VOLD:'Volume down',VOLU:'Volume up',BSPC:'Backspace',NO:'Disabled',QUOT:'Apostrophe',
     GRV:'Grave accent',GRAVE:'Grave accent',BSLS:'Backslash',SCLN:'Semicolon',SEMICOLON:'Semicolon'
   }
-  const mods = {LCTL:'Ctrl',RCTL:'Ctrl',LALT:'Alt',RALT:'Alt',LSFT:'Shift',RSFT:'Shift',LGUI:'GUI',C:'Ctrl'}
-  const symbol = {LCTL:'C',RCTL:'C',LALT:'A',RALT:'A',LSFT:'S',RSFT:'S',LGUI:'G'}
+  const mods = {LCTL:'Ctrl',RCTL:'Ctrl',LALT:'Alt',RALT:'Alt',LSFT:'Shift',RSFT:'Shift',LGUI:'GUI',RGUI:'GUI',C:'Ctrl'}
+  const symbol = {LCTL:'C',RCTL:'C',LALT:'A',RALT:'A',LSFT:'S',RSFT:'S',LGUI:'G',RGUI:'G'}
   const macros = {
     'TG(_BL)':['Light','Toggle','Toggle the lighting layer'],
     'TG(_F0)':['C+S','Toggle','Toggle the Ctrl + Shift layer'],
@@ -168,7 +168,8 @@
     m=k.match(/^(\w+)_T\((KC_\w+)\)$/)
     if (m) {
       const cap=decode(m[2])
-      return {face:cap.face,sub:mods[m[1]],mod:true,desc:'Tap for '+cap.desc+'  ·  Hold for '+(m[1][0]==='R'?'right ':'left ')+mods[m[1]]}
+      const command=m[1]==='RGUI'?' (Right Command on Mac)':''
+      return {face:cap.face,sub:mods[m[1]],mod:true,desc:'Tap for '+cap.desc+'  ·  Hold for '+(m[1][0]==='R'?'right ':'left ')+mods[m[1]]+command}
     }
     if (k.startsWith('OSM(')) {
       const keys=k.slice(4,-1).split('|').map(x=>x.slice(4))
