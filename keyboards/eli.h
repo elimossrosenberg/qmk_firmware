@@ -1,3 +1,4 @@
+// Shared keymap helpers. See the repository LICENSE.
 #pragma once
 
 #include QMK_KEYBOARD_H
@@ -114,13 +115,17 @@ void x_reset_ap (tap_dance_state_t *state, void *user_data);
 void x_finished_tabshifttab (tap_dance_state_t *state, void *user_data);
 void x_reset_tabshifttab (tap_dance_state_t *state, void *user_data);
 
+#ifndef ELI_C_KEY
+#    define ELI_C_KEY KC_C
+#endif
+
 const uint16_t PROGMEM bi_combo[] = {KC_M, KC_L, COMBO_END};
 const uint16_t PROGMEM nv_combo[] = {KC_V, KC_N, COMBO_END};
 const uint16_t PROGMEM ji_combo[] = {KC_J, KC_I, COMBO_END};
 const uint16_t PROGMEM jk_combo[] = {KC_J, KC_K, COMBO_END};
 const uint16_t PROGMEM nl_combo[] = {KC_N, KC_L, COMBO_END};
 const uint16_t PROGMEM mk_combo[] = {KC_M, KC_K, COMBO_END};
-const uint16_t PROGMEM xo_combo[] = {KC_C, KC_M, COMBO_END};
+const uint16_t PROGMEM xo_combo[] = {ELI_C_KEY, KC_M, COMBO_END};
 const uint16_t PROGMEM pj_combo[] = {KC_J, KC_P, COMBO_END};
 const uint16_t PROGMEM ms_combo[] = {KC_M, KC_V, COMBO_END};
 
